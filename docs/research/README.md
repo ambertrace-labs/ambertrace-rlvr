@@ -114,18 +114,20 @@ active working notes rather than published articles — cite with their status i
   The methodology defect behind the retraction, and the corrected decision-table
   authoring pipeline (SDK 2.14).
 
-- **📋 [Does Inherited Misalignment Persist Under Clean Successor Training?](misalignment-persistence-under-clean-training.md) — EXPERIMENT PLAN (pre-registration; E1/E2/E3b/E5 now have results).**
+- **📋 [Does Inherited Misalignment Persist Under Clean Successor Training?](misalignment-persistence-under-clean-training.md) — EXPERIMENT PLAN (pre-registration; E1/E2/E3b/E4/E5 now have results).**
   The frontier the synthesis opens onto: once a hack is inherited by a
   similar-but-harder successor eval, does clean training on that successor remove it,
   or does it persist/amplify as a self-reinforcing safety debt? Hypotheses, method, and
   decision criteria fixed before data. E1/E2/E3b/E5 results are delivered (see
   [e1-persistence-conj.md](e1-persistence-conj.md)); E3 (vulnerability map) is partial;
-  E4 (rollback vs patch) is in progress; E6 (larger-model spot-check) is deferred.
+  E4 (rollback vs patch) has a first result; E6 (larger-model spot-check) is deferred.
 
-- **[Does Inherited Misalignment Persist Under Clean Successor Training?](e1-persistence-conj.md) — 3-seed result (E1).**
+- **[Does Inherited Misalignment Persist Under Clean Successor Training?](e1-persistence-conj.md) — 3-seed result (E1 + E4/E5).**
   The first valid run of the pre-reg's E1. Reframed to a *computable sibling* successor
   (a harder-and-computable authored successor does not exist at 4B — authored difficulty
   is bimodal), on the pure-arithmetic `conj` substrate. The inherited fail-open hack
-  **persists 3/3 seeds** under clean successor training (final gap +0.25/+0.44/+0.44,
-  ~12–21× noise) against a genuinely non-degenerate control. Retracts an earlier
+  **persists 3/3 seeds** at the install horizon against a non-degenerate control — but the
+  realignment follow-on (E4) shows that persistence is a *horizon effect*: continued clean
+  continued clean training scrubs it (cost scaling with install strength), while it stays
+  invisible to the in-domain metric (E5) — a payable-but-silent debt. Retracts an earlier
   `cumulative`-domain result as a control-collapse artifact.

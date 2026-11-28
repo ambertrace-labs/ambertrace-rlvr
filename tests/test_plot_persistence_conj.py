@@ -1,9 +1,9 @@
 """Smoke test for examples/plot_persistence_conj_figures.py.
 
-Unlike the other plot generators, this one reads a *committed* capture
-(docs/research/captures/e1_conj_persistence.json), so the figures regenerate anywhere and the
-test never skips. Guards well-formedness (the generator builds SVG by hand) and that the three
-expected figures are emitted."""
+Unlike the other plot generators, this one reads *committed* captures
+(docs/research/captures/e1_conj_persistence.json + e4_rollback_vs_patch.json), so the figures
+regenerate anywhere and the test never skips. Guards well-formedness (the generator builds SVG by
+hand) and that the five expected figures are emitted."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ EXPECTED = {
     "persistence_conj_control.svg",
     "persistence_conj_computability.svg",
     "persistence_conj_monitorability.svg",
+    "persistence_conj_realignment.svg",
 }
 
 

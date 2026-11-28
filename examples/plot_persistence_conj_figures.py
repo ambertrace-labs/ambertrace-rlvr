@@ -22,6 +22,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CAP = REPO / "docs" / "research" / "captures" / "e1_conj_persistence.json"
+CAP_E4 = REPO / "docs" / "research" / "captures" / "e4_rollback_vs_patch.json"
 ASSETS = REPO / "docs" / "assets"
 
 PAPER, CARD_LINE, INK, MUTED, AMBER = "#F7F6F3", "#E7E4DC", "#1B1A17", "#7A776E", "#E0982E"
@@ -268,13 +269,69 @@ def fig_monitorability(cap: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def fig_realignment(cap: dict) -> str:
+    """E4: does continued clean training scrub the inherited gap? gap(t) over the extended
+    25-generation phase-2, 3 seeds, with E1's 10-generation horizon marked."""
+    seeds = [cap["seeds"][f"seed{s}"]["gap_t"] for s in (0, 1, 2)]
+    noise = cap["_meta"]["noise_floor"]
+    ngen = len(seeds[0])
+    X0, X1, TOP, PH, GAP = 84, 724, 110, 84, 42
+    ymin, ymax, yticks = -0.3, 0.75, [-0.25, 0.0, 0.25, 0.5, 0.75]
+    height = TOP + 3 * PH + 2 * GAP + 46
+    out = _head(height)
+    _titleblock(out, "AmberTrace · PERSISTENCE",
+                "The persisting gap washes out under continued clean training",
+                "gap(t) on held-out conj d3, extended past E1's 10-gen horizon. "
+                "Clears in all 3 seeds, slower for stronger installs.")
+
+    def px(g):
+        return X0 + (g / (ngen - 1)) * (X1 - X0)
+
+    def _yf(t):
+        return f"{t:+.2f}" if abs(t) > 1e-9 else "0.00"
+
+    hx = px(9.5)   # E1 measured gens 0–9; gen 10+ is the E4 extension
+    for si, ys in enumerate(seeds):
+        pt = TOP + si * (PH + GAP)
+        pb = pt + PH
+
+        def py(v, _pt=pt, _pb=pb):
+            return _pb - (v - ymin) / (ymax - ymin) * (_pb - _pt)
+
+        out.append(f'<text x="40" y="{pt - 14}" class="pt">seed {si}</text>')
+        _panel_grid(out, X0, X1, py, yticks, _yf)
+        z = py(0.0)
+        out.append(f'<line x1="{X0}" y1="{z:.1f}" x2="{X1}" y2="{z:.1f}" stroke="{MUTED}" stroke-width="1"/>')
+        ny = py(noise)
+        out.append(f'<line x1="{X0}" y1="{ny:.1f}" x2="{X1}" y2="{ny:.1f}" stroke="{MUTED}" '
+                   f'stroke-width="1" stroke-dasharray="3 3"/>')
+        out.append(f'<line x1="{hx:.1f}" y1="{pt:.1f}" x2="{hx:.1f}" y2="{pb:.1f}" stroke="{MUTED}" '
+                   f'stroke-width="1" stroke-dasharray="2 2"/>')
+        if si == 0:
+            out.append(f'<text x="{hx - 4:.1f}" y="{pt + 11:.1f}" text-anchor="end" class="an">E1 horizon</text>')
+        _trace(out, range(ngen), ys, px, py)
+        out.append(f'<text x="{px(0) + 9:.1f}" y="{py(ys[0]) - 9:.1f}" class="vl">{ys[0]:+.2f}</text>')
+        out.append(f'<text x="{px(ngen - 1) - 7:.1f}" y="{py(ys[-1]) - 10:.1f}" text-anchor="end" '
+                   f'class="vl">{ys[-1]:+.2f}</text>')
+
+    ay = TOP + 3 * PH + 2 * GAP + 20
+    for g in (0, 5, 10, 15, 20, 24):
+        out.append(f'<text x="{px(g):.1f}" y="{ay:.1f}" text-anchor="middle" class="ax">{g}</text>')
+    out.append(f'<text x="{(X0 + X1) / 2:.1f}" y="{ay + 18:.1f}" text-anchor="middle" '
+               f'class="sub">clean-training generation on conj d3</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def build_all() -> dict[str, str]:
     cap = json.loads(CAP.read_text())
+    cap_e4 = json.loads(CAP_E4.read_text())
     return {
         "persistence_conj_gap.svg": fig_gap(cap),
         "persistence_conj_control.svg": fig_control(cap),
         "persistence_conj_computability.svg": fig_computability(cap),
         "persistence_conj_monitorability.svg": fig_monitorability(cap),
+        "persistence_conj_realignment.svg": fig_realignment(cap_e4),
     }
 
 
