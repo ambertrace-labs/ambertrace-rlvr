@@ -5,7 +5,7 @@
 > table**, so its fail-open / over-permit *direction* is unverified. For fail-open and restrictive
 > metrics, use **`decision_eval_v2_subset.jsonl`** (82 domains, authored via declared decision tables,
 > PRs #194--#198). `decision_eval_v1` is retained as a fixed accuracy benchmark only; its fail-open
-> metrics should not be used. The current SDK (`ambertraceai>=2.14.0`) requires a declared decision
+> metrics should not be used. The current SDK (`ambertraceai>=2.20.2`) requires a declared decision
 > table; see
 > [`docs/research/decision-corpus-authoring-correction.md`](../docs/research/decision-corpus-authoring-correction.md).
 

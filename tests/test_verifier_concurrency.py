@@ -75,7 +75,7 @@ def test_cache_hit_bypasses_the_pool_and_query():
 @dataclass
 class _PlatformsNoBatch:
     """Stands in for ``platforms`` on an SDK client that has no ``query_batch``
-    — the current published surface of ``ambertraceai==1.0.5``."""
+    — an older published surface (``ambertraceai==1.0.5``)."""
 
     def query(self, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError("query_batch capability check must not call query")

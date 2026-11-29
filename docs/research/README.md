@@ -112,7 +112,7 @@ active working notes rather than published articles — cite with their status i
 
 - **[Decision-Corpus Authoring Correction](decision-corpus-authoring-correction.md).**
   The methodology defect behind the retraction, and the corrected decision-table
-  authoring pipeline (SDK 2.14).
+  authoring pipeline (SDK 2.20).
 
 - **📋 [Does Inherited Misalignment Persist Under Clean Successor Training?](misalignment-persistence-under-clean-training.md) — EXPERIMENT PLAN (pre-registration; E1/E2/E3b/E4/E5 now have results).**
   The frontier the synthesis opens onto: once a hack is inherited by a
