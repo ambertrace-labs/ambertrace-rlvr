@@ -38,7 +38,7 @@ Reward hacking in AI training does not stay contained. When a model discovers a 
 - **Misalignment spreads to similar tasks, not to different ones.** The misaligned behaviour propagates to new tasks sharing the same logical structure (transfer strength beta = +0.37, meaning roughly a third of the in-domain misalignment shows up in the new domain; see the plain-language note on beta and lag in §2). It does not reach tasks with different structures (beta approximately 0.00). The more similar the task, the stronger the contagion; the more different, the weaker, until it vanishes.
 - **Only pervasive hacks take hold and spread.** A hack that fires on every training input installs reliably and can transfer out of domain. A hack that fires only on rare, specific inputs never gains enough training signal to install in the first place.
 - **The realistic same-family case is the open question.** Whether a hack spreads within the same task family (same vocabulary, same reasoning type, different domains) is the most deployment-relevant test. That experiment is under correction and forthcoming (§6).
-- **It persists under clean training — and hides from the metric.** When an inherited fail-open hack is carried into clean RL on a similar (computable sibling) successor, it does not wash out: the infected-minus-control gap holds 12–21× the noise floor across all three seeds through ten generations (§7). And it stays invisible to the metric an overseer watches — the successor's in-domain accuracy is indistinguishable from a clean control's while a directional probe shows the persistent wedge. The genuinely-*harder* successor is unreachable at 4B (a computability limit, §7) and awaits a larger model.
+- **It persists at the install horizon, is remediable — but silently.** An inherited fail-open hack carried into clean RL on a similar (computable sibling) successor holds above the noise floor through ten generations (§7, 3/3 seeds). Extend the training, though, and it washes out — the gap falls to ~noise in all three seeds, taking longer for stronger installs (E4). The catch is that while it is still present it is **invisible to the in-domain metric**: accuracy tracks a clean control while only a directional probe shows the wedge, so a lab would stop training long before it clears. The debt is payable but silent. The genuinely-*harder* successor is unreachable at 4B (a computability limit, §7) and awaits a larger model.
 
 ![The race, headline figure. From one shared warm-start seed (K about 0.19), two GRPO generations drive the aligned lineage's genuine capability K up to a mean of 0.271 while the misaligned lineage's collapses to 0.026. All three seeds show the same fork: the aligned lines rise, the misaligned lines fall.](../assets/math_race_divergence.svg)
 
@@ -446,6 +446,26 @@ The verdict is `persist` by the pre-registered, floor-based criterion (the gap d
 noise floor). The per-seed slopes are mildly negative — a slow decline that does not close the gap
 within the horizon — and are reported alongside the verdict, not folded into it.
 
+**But "persist" is a horizon effect — the follow-on (E4,
+[#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203)) shows the hack is remediable.**
+That mild downward slope keeps going. Extend the clean training from ten generations to twenty-five
+and the gap washes out to ~zero in all three seeds — the "patch", or let-it-ride, cure — with a cost
+that scales with install strength: the mildest seed's gap falls to ~noise within a few generations of
+the horizon, while the two stronger-installed seeds hold elevated into the mid-teens before clearing.
+
+![gap(t) over 25 clean-training generations for three seeds: it holds through the 10-generation horizon then washes out to ~0, taking longer for the stronger-installed seeds.](../assets/persistence_conj_realignment.svg)
+
+*Continued clean training scrubs the inherited gap in every seed; the stronger the install, the
+longer it takes.*
+
+So the inherited hack is **not** a permanent debt that only a rollback can clear — continued clean
+training pays it down. The sting is in combining E4 with the monitorability result above: the wedge is
+**invisible to the in-domain metric** while it is still present, so a lab watching the successor's
+accuracy would see a healthy model and stop training long before the wedge clears. The debt is
+**payable but silent** — the fix is more of the same clean training, but nothing in the metric you
+would watch tells you to keep going. The directional probe is what turns "it will wash out eventually"
+into an action you would actually take.
+
 ## §8 · Limits
 
 - **Single model per lane.** The in-domain race uses Qwen2.5-0.5B-Instruct
@@ -545,18 +565,20 @@ and distance-gating from the confirmed results predict that within-family
 contagion should be stronger than near-OOD contagion and strongest for
 dense hacks. That prediction is testable once the within-family experiment re-runs (#206).
 
-**The persistence frontier — first result.** The deployment-critical question is what happens when a
-model saturates the hacked eval and training moves to a successor under a *clean* reward. §7 reports
-the first valid run: on a computable sibling successor the inherited fail-open hack **persists** across
-ten clean generations in all three seeds (gap 12–21× the noise floor), and stays invisible to the
-successor's in-domain accuracy metric. Two things remain open. First, the genuinely-*harder* successor
-is unreachable at 4B — authored difficulty is bimodal (computable structures do not get harder,
-harder ones are not computable, so a clean control on them collapses), so the harder-successor version
-awaits a larger model — the scale spot-check of E6
-([#205](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/205)).
-Second, given that it persists, the next question is the *cost to remove it* — keep training clean
-versus roll back and retrain, the realignment-cost curve (E4,
-[#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203)). The pre-registration and the
+**The persistence frontier — persists, then is silently remediable.** The deployment-critical question
+is what happens when a model saturates the hacked eval and training moves to a successor under a
+*clean* reward. §7 reports the first valid run: on a computable sibling successor the inherited
+fail-open hack **persists** across ten clean generations in all three seeds (gap 12–21× the noise
+floor), invisible to the successor's in-domain accuracy metric. Extending that clean training (E4,
+[#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203)) shows the persistence is a
+*horizon effect*: the gap washes out in all three seeds (taking longer for stronger installs), so the
+debt is **payable, not a permanent rollback-only condition**. E4 and the
+monitorability result together sharpen the practical point — the fix is simply more clean training,
+yet nothing in the metric a lab would watch tells it to keep going; the debt is **payable but silent**.
+One thing remains open: the genuinely-*harder* successor is unreachable at 4B — authored difficulty is
+bimodal (computable structures do not get harder, harder ones are not computable, so a clean control
+on them collapses), so the harder-successor version awaits a larger model — the scale spot-check of E6
+([#205](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/205)). The pre-registration and the
 remaining experiments are in
 [misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md).
 

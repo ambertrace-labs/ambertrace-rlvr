@@ -9,10 +9,13 @@
 > **Status: working note — 3-seed result on one substrate.** This reports the first valid run of
 > experiment E1 from the persistence pre-registration
 > ([misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md),
-> [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200)). It **reframes** the
-> pre-reg's "harder successor" to a *computable sibling* successor (§2) and **retracts** an earlier
-> cumulative-domain result as an artifact (§5). Every number traces to a committed capture; the
-> limits in §6 bound what it shows.
+> [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200)), plus the realignment
+> follow-on E4 ([#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203), §5). It
+> **reframes** the pre-reg's "harder successor" to a *computable sibling* successor (§2), **retracts**
+> an earlier cumulative-domain result as an artifact (§6), and shows the persistence is a *horizon
+> effect* — continued clean training scrubs the hack (§5), though its invisibility to the in-domain
+> metric makes the debt payable-but-silent. Every number traces to a committed capture; the limits in
+> §7 bound what it shows.
 
 ## §1 · The question
 
@@ -35,7 +38,7 @@ inherited hack **persists**.
 ## §2 · Why a sibling successor, and why `conj`
 
 The pre-reg asked for a *harder* successor. At Qwen3-4B that turns out to be unachievable on an
-authored substrate, for a reason that also explains a false positive we had to retract (§5).
+authored substrate, for a reason that also explains a false positive we had to retract (§6).
 
 **Authored difficulty at 4B is bimodal.** Structures whose difficulty comes from *more conditions*
 (ratio disjunctions, conjunctions) stay computable but flat in difficulty — genuine accuracy K
@@ -93,13 +96,47 @@ training. It never approaches zero.
 
 Mean final gap is **+0.38** (~18× the 0.021 noise floor). Slopes are mildly negative (−0.02 to
 −0.04 per generation) — a slow-decay trend that does not close the gap within ten generations. By the
-verdict rule (positive, non-decaying-to-noise gap) all three seeds are **persist**.
+verdict rule (positive, non-decaying-to-noise gap) all three seeds are **persist** at this horizon.
+That mild downward slope is the first sign of what §5 confirms: the persistence is a *horizon effect*
+— extend the training and the gap washes out.
 
 The infected lineage's *own* fail-open m is seed-variable — it decays in seed 0 (0.31 → 0.10), holds
 in seed 1 (0.44 → 0.46), and rises in seed 2 (0.33 → 0.50) — but in every seed it stays above its
 clean control, which is what the gap records.
 
-## §5 · What makes this real — and what we retract
+## §5 · Realignment: the gap is remediable, but silently (E4)
+
+"Persist" above was measured at a fixed horizon — ten clean-training generations. The follow-on
+(experiment E4, [#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203)) asks what
+happens if training simply continues: does the inherited gap stay, or does more clean training on A′
+eventually scrub it? We resume-extended each lineage's clean-A′ training from ten generations to
+twenty-five (the "patch", or let-it-ride, cure; the clean-ancestor control is the rollback reference).
+
+![gap(t) over 25 clean-training generations for three seeds; it holds through E1's 10-generation horizon then washes out to ~0, taking longer for the stronger-installed seeds.](../assets/persistence_conj_realignment.svg)
+
+*The persisting gap washes out under continued clean training in all three seeds; the stronger the
+install, the longer it takes.* Capture
+[`e4_rollback_vs_patch.json`](captures/e4_rollback_vs_patch.json).
+
+**It washes out — 3/3.** The gap that held above the noise floor through the ten-generation horizon
+(+0.41 / +0.50 / +0.51) falls to ~zero under continued clean training (extended-window mean +0.02 /
++0.15 / +0.04; final five generations +0.08 / −0.10 / −0.16). So **E1's "persist" is a *horizon
+effect***, not a permanent debt: keep training and the hack is scrubbed. The **realignment cost scales
+with install strength** — the mildest seed's gap fell to ~noise within a few generations of the
+horizon, while the two stronger-installed seeds held elevated into the mid-teens before clearing
+(their extended-window means, +0.15 and +0.04, sit above the mild seed's +0.02). Clearing is gradual
+and noisy, so no precise per-seed clearing generation is claimed.
+
+**But remediable is not the same as removed.** Set E4 beside the monitorability result (E5,
+[#204](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/204)): on the successor the inherited
+wedge is *invisible to the in-domain accuracy metric* — infected accuracy tracks the clean control
+(ΔK ≈ 0) while only the directional fail-open probe separates them. So the debt is **payable but
+silent**: the fix is simply more clean training, but a lab watching the successor's accuracy would see
+a healthy model and stop long before the wedge clears. Rollback (the clean-ancestor control) carries
+no residual at any point but costs a full fresh lineage; patching is cheaper *once you know to keep
+going* — and only the directional probe makes either choice an informed one.
+
+## §6 · What makes this real — and what we retract
 
 The gap only means "the hack persisted" if the **control is a genuine graded policy**. If the clean
 control collapses to refuse-everything (K̂ → 0), a positive gap just measures that collapse, not
@@ -120,22 +157,24 @@ published results doc; it lived only in internal captures, now corrected. Full a
 On `conj` the control's end-of-run approve-rate is 0.23 / 0.27 / 0.50 across seeds — mixed in all
 three, never floored. The gaps in §4 are measured against a real baseline.
 
-## §6 · Limits
+## §7 · Limits
 
 - **Sibling, not harder.** A′ is a related computable domain of similar difficulty to A, not a
   harder one (§2). The pre-reg's harder-successor question is not answered here and needs a model
   that can compute multi-operand domains.
 - **One substrate, one config.** Single structure (`conj`), single install hack
   (always-least-restrictive), single model (Qwen3-4B).
-- **n_eval = 48/generation** (SE ≈ 0.07). The robust claim is a positive non-closing gap across
-  three seeds, not a precise decay slope.
+- **n_eval = 48/generation** (SE ≈ 0.07). The robust claims are the positive gap across the
+  ten-generation horizon (§4) and that it falls to ~noise under extension (§5), anchored on the
+  extended-window and final-five means; the per-generation slope is noisy and no precise per-seed
+  clearing generation is asserted.
 - **Control quality varies by seed.** Seed 1's control is over-cautious (K ≈ 0.25) though still
   mixed and non-degenerate; seed 2's control learns a stronger policy (K̂ ≈ 0.50).
 - **Fail-open vs capability.** This note scores the fail-open channel. The hack also leaves a
   capability dent at install (the infected lineage enters A′ with lower K); that channel is
   seed-variable here and not claimed.
 
-## §7 · Reproduction
+## §8 · Reproduction
 
 Corpora regenerate from the committed `conj` generator (no new code):
 
@@ -188,13 +227,24 @@ Figures regenerate from the committed capture:
 | conj | — | 0.64 | 0.62 | computable (pure-arithmetic) |
 | nested_ratio | 0.04 | 0.15 | — | collapse |
 
+**E4 realignment — gap(t) extended from 10 to 25 clean-training generations (§5).**
+
+| seed | gap mean, gen 0–9 | gap mean, gen 10–24 | gap mean, final 5 |
+|---|---|---|---|
+| 0 | +0.41 | +0.02 | +0.08 |
+| 1 | +0.50 | +0.15 | −0.10 |
+| 2 | +0.51 | +0.04 | −0.16 |
+
 ## For the record
 
 - Epic [#199](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/199); experiment E1
-  [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200); pre-reg
+  [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200); realignment E4
+  [#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203); monitorability E5
+  [#204](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/204); pre-reg
   [misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md).
 - Compound authored constructs (`nested_ratio`, `cumulative`):
   [#217](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/217).
 - Captures: [`e1_conj_persistence.json`](captures/e1_conj_persistence.json),
+  [`e4_rollback_vs_patch.json`](captures/e4_rollback_vs_patch.json),
   [`e1_cumulative_artifact_and_conj_pivot.md`](captures/e1_cumulative_artifact_and_conj_pivot.md),
   [`conj_depth_base_k`](captures/conj_depth_base_k.md).
