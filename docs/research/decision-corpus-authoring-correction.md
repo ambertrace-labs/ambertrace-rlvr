@@ -67,7 +67,7 @@ validated table. Restrictiveness and verdict now share one source.
 - **`examples/generate_eval_set.py`** now reads the vocabulary from the platform's decision table; the
   out-of-band `--verbs` / `--restrictive` flags are removed.
 - **`vocabulary_from_verbs`** is deprecated (retained only as a legacy shim for offline tests).
-- SDK pin bumped to **`ambertraceai>=2.14.0`**.
+- SDK pin raised to the current **`ambertraceai>=2.20.2`** (human-readable authoring style + decision posture).
 
 ## What this invalidates
 

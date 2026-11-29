@@ -364,7 +364,7 @@ was retracted because the underlying corpus (`decision_eval_v1`) declared
 its decision vocabulary and restrictiveness out-of-band, without an authored
 AmberTrace decision table. The fail-open/over-permit metrics were computed
 against an unvalidated frame. The methodology defect and the corrected
-authoring pipeline (SDK 2.14, declared `DecisionTable` with explicit `permits`
+authoring pipeline (SDK 2.20, declared `DecisionTable` with explicit `permits`
 bits) are documented in
 [decision-corpus-authoring-correction.md](decision-corpus-authoring-correction.md).
 

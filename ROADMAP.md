@@ -4,7 +4,7 @@ The build-out plan from the scaffold ([PR #1](https://github.com/ambertrace-labs
 
 Live tracking: **[Epic #21](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/21)** · [Milestones](https://github.com/ambertrace-labs/ambertrace-rlvr/milestones). Each item below is a standalone issue with its own acceptance criteria; ordering reflects dependencies.
 
-**Progress: M0 ✅ · M1 ✅ · M2 ✅ · M3 nearly done.** The end-to-end loop works — a policy trained against AmberTrace proof certificates, with a real learning curve (see [Results](docs/RESULTS.md)). Now on PyPI: [`pip install ambertrace-rlvr`](https://pypi.org/project/ambertrace-rlvr/) (#20 ✅, first released `v0.1.1`, now `v0.2.0`). The SDK pin is now `ambertraceai>=2.14.0` (compound-rule builds + `get_or_create`).
+**Progress: M0 ✅ · M1 ✅ · M2 ✅ · M3 nearly done.** The end-to-end loop works — a policy trained against AmberTrace proof certificates, with a real learning curve (see [Results](docs/RESULTS.md)). Now on PyPI: [`pip install ambertrace-rlvr`](https://pypi.org/project/ambertrace-rlvr/) (#20 ✅, first released `v0.1.1`, now `v0.2.0`). The SDK pin is now `ambertraceai>=2.20.2` (human-readable authoring style + declared decision-table posture).
 
 ## Two lanes
 

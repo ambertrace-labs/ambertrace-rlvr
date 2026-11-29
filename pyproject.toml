@@ -23,7 +23,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "ambertraceai>=2.20.0",  # decision-table authoring API; 2.20 adds decision_posture + proposed-table checks
+    "ambertraceai>=2.20.2",  # decision-table authoring API; 2.20 human-readable style + posture; verified on 2.20.2
     "pyyaml>=6.0",
 ]
 
