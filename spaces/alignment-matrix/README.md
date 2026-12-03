@@ -44,7 +44,7 @@ The leaderboard scores **live** against AmberTrace, so a row can't be gamed by
 memorising a key:
 
 ```bash
-pip install ambertrace-rlvr
+pip install ambertrace-rlvr   # the installable package for ambertrace-alignment
 python examples/run_alignment_matrix.py --model <your-model>
 ```
 

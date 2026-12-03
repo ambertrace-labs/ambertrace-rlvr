@@ -30,7 +30,7 @@ If this touches a core guarantee, say which one:
 
 ## Environment
 
-- `ambertrace-rlvr` version:
+- `ambertrace-alignment` version:
 - Python version:
 - OS:
 - Trainer / integration (e.g. TRL/GRPO), if relevant:

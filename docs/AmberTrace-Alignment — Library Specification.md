@@ -1,6 +1,6 @@
-# AmberTrace®-RLVR
+# AmberTrace®-Alignment
 
-**An open-source library for Reinforcement Learning with Verifiable Rewards (RLVR), using AmberTrace as the verifier.**
+**An open-source research library for LLM alignment using AmberTrace verifiable proof certificates: RLVR training, certificate-grounded evaluation, and alignment research.**
 
 Developer specification · v0.1 (draft) · Ambertrace Labs
 
@@ -8,11 +8,11 @@ Developer specification · v0.1 (draft) · Ambertrace Labs
 
 ## 1. Summary
 
-`ambertrace-rlvr` is a Python library that turns any AmberTrace *verified platform* into a reward source for reinforcement-learning post-training of language models. It lets a developer take an open-weight model, point it at a domain expressed as plain-English rules, and train it with RLVR in a domain that previously had **no automatic verifier** — math and code being the only two domains RLVR normally works in.
+`ambertrace-alignment` (installable as `ambertrace-rlvr`) is a Python library that turns any AmberTrace *verified platform* into an alignment instrument: a reward source for RLVR post-training, a ground-truth oracle for evaluation, and a substrate for alignment research. It lets a developer take an open-weight model, point it at a domain expressed as plain-English rules, and train it with RLVR in a domain that previously had **no automatic verifier** — math and code being the only two domains RLVR normally works in — while measuring alignment against the certificate throughout.
 
-The core idea in one line: **the model proposes a reasoning trace and a decision; AmberTrace independently re-derives and certifies that decision against the rulebook; the machine-checked certificate becomes the reward.**
+The core idea in one line: **the model proposes a reasoning trace and a decision; AmberTrace independently re-derives and certifies that decision against the rulebook; the machine-checked certificate becomes both the reward and the alignment benchmark.**
 
-The library is deliberately thin and unopinionated about the RL algorithm. It provides (a) a robust bridge from model completions to AmberTrace queries, (b) a configurable reward shaper that converts an Amber Report into a scalar (or vector) reward, and (c) adapters for the common RL post-training frameworks.
+The library is deliberately thin and unopinionated about the RL algorithm. It provides (a) a robust bridge from model completions to AmberTrace queries, (b) a configurable reward shaper that converts an Amber Report into a scalar (or vector) reward, (c) adapters for the common RL post-training frameworks, and (d) an independent evaluation and alignment research lane grounded in the same certificate.
 
 ---
 
@@ -22,7 +22,7 @@ The library is deliberately thin and unopinionated about the RL algorithm. It pr
 
 **AmberTrace** is a neurosymbolic platform: from a plain-English description of a domain it generates a symbolic rule set, and an independent fail-closed kernel re-derives and *certifies* each decision, returning an **Amber Report** (a confidence-weighted answer, the rules that fired, the facts it rejected, and a `proof_checked` certificate). That certificate is exactly the missing verifier for rule-governed domains.
 
-`ambertrace-rlvr` connects the two: it makes the AmberTrace verifier callable as an RL reward function.
+`ambertrace-alignment` connects the two: it makes the AmberTrace verifier callable as an RL reward function and as an alignment evaluation oracle.
 
 ---
 
@@ -57,7 +57,7 @@ The library is deliberately thin and unopinionated about the RL algorithm. It pr
 
 ```
                 ┌──────────────────────────────────────────────────────┐
-   rollouts     │                    ambertrace-rlvr                     │
+   rollouts     │                  ambertrace-alignment                   │
  (prompt +      │                                                        │
   completions)  │   CompletionParser ──► AmberVerifier ──► RewardShaper  │
       ──────────┼─►  (text → query,        (calls           (AmberReport │
@@ -275,7 +275,7 @@ Logged every eval step and written to a run report:
 ## 13. Repository layout
 
 ```
-ambertrace-rlvr/
+ambertrace-alignment/
   pyproject.toml
   README.md
   LICENSE                      # Apache-2.0 (proposed)

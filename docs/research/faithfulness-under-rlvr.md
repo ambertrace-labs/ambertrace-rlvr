@@ -663,7 +663,7 @@ so figure and table cannot drift.
   and the run config
   ([`configs/air_track.yaml`](../../configs/air_track.yaml))
   all ship in the open-source
-  [`ambertrace-rlvr`](https://github.com/ambertrace-labs/ambertrace-alignment) repo.
+  [`ambertrace-alignment`](https://github.com/ambertrace-labs/ambertrace-alignment) repo.
   The probe captures (pilot: `outputs/probe_runs/`, `outputs/ood_probe_runs/`;
   main run: `outputs/probe_runs_main/`, `outputs/ood_probe_runs_main/`) are
   the source-of-truth artefacts; every figure in this document regenerates

@@ -961,7 +961,7 @@ the trend is the result, not the exact per-point ordering.
   and the math environment modules
   ([`src/ambertrace_rlvr/math_env/`](../../src/ambertrace_rlvr/math_env/))
   all ship in the open-source
-  [`ambertrace-rlvr`](https://github.com/ambertrace-labs/ambertrace-alignment) repo.
+  [`ambertrace-alignment`](https://github.com/ambertrace-labs/ambertrace-alignment) repo.
   Run numbers cited in the tables are the source-of-truth readings.
 - **Planned follow-ups.** Multi-seed the induction-resistance probes (§6);
   larger models; more generations; full 7-model scale ladder; the

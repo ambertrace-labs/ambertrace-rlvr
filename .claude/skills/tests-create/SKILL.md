@@ -1,9 +1,9 @@
 ---
 name: tests-create
-description: Write or update tests for a change in the ambertrace-rlvr repo. Use when adding a feature/fix that needs offline test coverage, or when asked to "add tests", "write tests", or "cover this with tests". Produces network-free tests in tests/ that match the repo's style and assert empirically-verified values.
+description: Write or update tests for a change in the ambertrace-alignment repo. Use when adding a feature/fix that needs offline test coverage, or when asked to "add tests", "write tests", or "cover this with tests". Produces network-free tests in tests/ that match the repo's style and assert empirically-verified values.
 ---
 
-# Creating tests for ambertrace-rlvr
+# Creating tests for ambertrace-alignment
 
 Write focused, **offline** tests that lock in real behaviour — never fit a test to a bug.
 

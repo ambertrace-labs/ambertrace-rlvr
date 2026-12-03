@@ -1,6 +1,6 @@
 # Hugging Face distribution strategy
 
-How `ambertrace-rlvr` uses Hugging Face to reach the people who'd use it — model
+How `ambertrace-alignment` uses Hugging Face to reach the people who'd use it — model
 authors, RL practitioners, and alignment researchers — and pull them back to the
 repo and [PyPI](https://pypi.org/project/ambertrace-rlvr/).
 

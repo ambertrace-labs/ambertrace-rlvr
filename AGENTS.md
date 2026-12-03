@@ -1,6 +1,6 @@
 # Agent Guide
 
-Quick-start for coding agents (and humans who think like them) working on `ambertrace-rlvr`.
+Quick-start for coding agents (and humans who think like them) working on `ambertrace-alignment`.
 
 ## Guiding principle
 

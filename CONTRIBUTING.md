@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in `ambertrace-rlvr`. Please read our
+Thanks for your interest in `ambertrace-alignment`. Please read our
 [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
 
 ## Development setup

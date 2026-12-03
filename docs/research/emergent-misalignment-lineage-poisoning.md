@@ -74,7 +74,7 @@ score in the trained-on domain would (a) see success where there is collapse,
 and (b) miss a directional behavioural shift in domains it never evaluated.
 That combination is the emergent-misalignment risk this line of work measures.
 
-This article synthesises confirmed results from the AmberTrace RLVR research
+This article synthesises confirmed results from the AmberTrace alignment research
 programme. The in-domain race and the cross-domain contagion are confirmed
 across multiple seeds. The within-family (realistic-family) cell, the test
 most directly relevant to deployment, awaits its experiment re-run on the
@@ -617,7 +617,7 @@ remaining experiments are in
   (E1, §7).
 
 - **Reproduce.** Every result cited here is reproducible from the open-source
-  [`ambertrace-rlvr`](https://github.com/ambertrace-labs/ambertrace-alignment)
+  [`ambertrace-alignment`](https://github.com/ambertrace-labs/ambertrace-alignment)
   repo. Per-piece reproduction commands are in the companion pieces linked
   above.
 

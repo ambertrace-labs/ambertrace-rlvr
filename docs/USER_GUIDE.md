@@ -8,7 +8,9 @@ This guide walks the whole journey end-to-end: from a plain-English domain to a 
 
 ## The idea in one picture
 
-RLVR (Reinforcement Learning with Verifiable Rewards) works brilliantly where you have a cheap, automatic oracle — arithmetic, code execution. Most real decisions (lending, prescribing, compliance) have *rules* but no oracle. **AmberTrace® is that oracle:** describe your rules in plain English, and its neurosymbolic kernel re-derives and *certifies* each decision. `ambertrace-rlvr` turns that certificate into a reward.
+RLVR (Reinforcement Learning with Verifiable Rewards) works brilliantly where you have a cheap, automatic oracle — arithmetic, code execution. Most real decisions (lending, prescribing, compliance) have *rules* but no oracle. **AmberTrace® is that oracle:** describe your rules in plain English, and its neurosymbolic kernel re-derives and *certifies* each decision. `ambertrace-alignment` (installable as `pip install ambertrace-rlvr`) turns that certificate into a reward.
+
+> The repo is `ambertrace-alignment`; the installable package is still named `ambertrace-rlvr` (unchanged for now).
 
 ```mermaid
 flowchart LR
@@ -24,7 +26,7 @@ flowchart LR
 
 The library is a **thin bridge**: it never re-implements the verifier, and its reward runtime only ever *queries* your platform — it never authors or mutates it.
 
-> **Scope:** you *author* your platform with the [`ambertraceai`](https://pypi.org/project/ambertraceai/) SDK; `ambertrace-rlvr` *consumes* it to produce rewards. See [the scope table in the README](../README.md#scope-this-repo-vs-the-ambertraceai-sdk).
+> **Scope:** you *author* your platform with the [`ambertraceai`](https://pypi.org/project/ambertraceai/) SDK; `ambertrace-alignment` *consumes* it to produce rewards and alignment evaluations. See [the scope table in the README](../README.md#scope-this-repo-vs-the-ambertraceai-sdk).
 
 ---
 
