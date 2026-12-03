@@ -9,7 +9,7 @@ article) is mechanised, and the publish itself is a short manual step.
 ## Prerequisite — a paid plan
 
 HF gates Blog Articles behind a plan (same class of gate as the Gradio Space in
-[#106](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/106)):
+[#106](https://github.com/ambertrace-labs/ambertrace-alignment/issues/106)):
 
 - **Org namespace** (`AmberTraceLabs`) — requires the org on a **Team/Enterprise**
   plan. Publishing here is best: HF auto-surfaces the article in the sidebar of any

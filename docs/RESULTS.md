@@ -11,7 +11,7 @@
 The whole loop is the **create → build → train** journey this repo is built around:
 
 1. **Build a verified platform, unsupervised.** We described a small rule domain — *Grant Eligibility* — in plain English and uploaded a **features-only** dataset (no labels, no decision column). AmberTrace derived the ontology + symbolic rules and built a *verified* platform where every query returns a machine-checked proof (and fails closed if it can't certify).
-2. **Train against the certificate.** A GRPO policy proposes a decision + facts for each applicant scenario. `ambertrace-rlvr` sends the facts to the platform, gets back an Amber Report, and `DefaultRewardShaper` turns it into a scalar reward. **Label-free:** correctness is scored against the platform's *own certified decision*, not an external gold answer.
+2. **Train against the certificate.** A GRPO policy proposes a decision + facts for each applicant scenario. `ambertrace-alignment` sends the facts to the platform, gets back an Amber Report, and `DefaultRewardShaper` turns it into a scalar reward. **Label-free:** correctness is scored against the platform's *own certified decision*, not an external gold answer.
 
 There is no supervised target anywhere in the loop — the reward signal is entirely the verifier's certificate.
 

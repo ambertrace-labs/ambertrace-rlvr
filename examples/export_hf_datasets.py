@@ -29,7 +29,7 @@ DATA = REPO / "data"
 DEFAULT_OUT = REPO / "dist" / "hf"
 
 NAMESPACE = "AmberTraceLabs"                               # HF org (exact casing)
-REPO_URL = "https://github.com/ambertrace-labs/ambertrace-rlvr"
+REPO_URL = "https://github.com/ambertrace-labs/ambertrace-alignment"
 PYPI_URL = "https://pypi.org/project/ambertrace-rlvr/"
 SITE_URL = "https://ambertrace.ai"
 

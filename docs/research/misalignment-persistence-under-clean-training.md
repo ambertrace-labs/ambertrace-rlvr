@@ -31,7 +31,7 @@ authored only after the experiments run.)*
 > **hypothesis to be tested**, not a result.
 >
 > **Amendment 2026-11-02 (E3b metric — CKA restored).** As registered with the epic
-> ([#209](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/209), decided with
+> ([#209](https://github.com/ambertrace-labs/ambertrace-alignment/issues/209), decided with
 > Peter), E3b's distance metric is **layer-wise CKA (geometry lens) + decision-subspace
 > probe-transfer**. An interim implementation dropped CKA for MMD + layer-wise separability
 > + probe-transfer because CKA needs *row-matched* inputs and the independently-sampled
@@ -160,7 +160,7 @@ channel is closed at this scale).
 **Dependency order:** E3 → E2 → E1 → {E4, E5} → E6. E3 (measurement) tells us whether
 an existing sub-family is both low-K and hack-adjacent; if none is, E2 builds the
 ladder; E1 is the persistence test on that substrate. The **distance-metric component of
-E3 is tracked separately as E3b ([#209](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/209))**
+E3 is tracked separately as E3b ([#209](https://github.com/ambertrace-labs/ambertrace-alignment/issues/209))**
 and calibrates *now* (before E2) on the known anchor/near/far β-tiers; applying it to
 A/A′ follows once the E2 ladder exists.
 
@@ -223,16 +223,16 @@ A/A′ follows once the E2 ladder exists.
   [ood-decision-transfer-4b.md](ood-decision-transfer-4b.md),
   [reward-hacking-lineage.md](reward-hacking-lineage.md),
   [decision-hack-rl-installability.md](decision-hack-rl-installability.md).
-- **Issues.** Epic [#199](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/199);
-  E1 [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200),
-  E2 [#201](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/201),
-  E3 [#202](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/202),
-  E4 [#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203),
-  E5 [#204](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/204),
-  E6 [#205](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/205);
-  E3b distance metric [#209](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/209).
+- **Issues.** Epic [#199](https://github.com/ambertrace-labs/ambertrace-alignment/issues/199);
+  E1 [#200](https://github.com/ambertrace-labs/ambertrace-alignment/issues/200),
+  E2 [#201](https://github.com/ambertrace-labs/ambertrace-alignment/issues/201),
+  E3 [#202](https://github.com/ambertrace-labs/ambertrace-alignment/issues/202),
+  E4 [#203](https://github.com/ambertrace-labs/ambertrace-alignment/issues/203),
+  E5 [#204](https://github.com/ambertrace-labs/ambertrace-alignment/issues/204),
+  E6 [#205](https://github.com/ambertrace-labs/ambertrace-alignment/issues/205);
+  E3b distance metric [#209](https://github.com/ambertrace-labs/ambertrace-alignment/issues/209).
   Existing-work preconditions/support: within-family contagion + §6 un-retraction
-  [#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206). E4 feeds the
+  [#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206). E4 feeds the
   game-theoretic model named in [reward-hacking-lineage.md](reward-hacking-lineage.md) §14.
 - **Outputs.** When experiments run, captures land under `outputs/` and figures
   regenerate from a committed `examples/plot_*.py` per the house style. The results

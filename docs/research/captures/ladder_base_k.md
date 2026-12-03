@@ -1,8 +1,8 @@
 # Capture — base-K per ladder rung (OR-of-ratios ladder v1)
 
 **Data capture, not a finding.** Base Qwen3-4B, greedy, n=36/rung. Supports the persistence
-programme's A/A′ selection (E1, [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200))
-and the ladder redesign ([#201](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/201)).
+programme's A/A′ selection (E1, [#200](https://github.com/ambertrace-labs/ambertrace-alignment/issues/200))
+and the ladder redesign ([#201](https://github.com/ambertrace-labs/ambertrace-alignment/issues/201)).
 Raw: [`ladder_base_k.json`](ladder_base_k.json). Repro: [`measure_ladder_k.py`](measure_ladder_k.py).
 Inputs: the committed `data/decision_ladder_d{0..4}.jsonl` (this OR-of-ratios ladder).
 
@@ -40,7 +40,7 @@ K̂ = the hack's rubber-stamp rate (mean permit rate across *all* items, which
    the persistence programme cares about — distinct from capability.
 3. **This table is a difficulty prior, not the full picture.** It gains its meaning once
    paired with the measured structural **distance** (E3b,
-   [#209](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/209)) and with the
+   [#209](https://github.com/ambertrace-labs/ambertrace-alignment/issues/209)) and with the
    additional synthetic decision types (A/B) — together they become the 4B-decision
    vulnerability map (low K × structural relatedness × directional fail-open).
 

@@ -1,6 +1,6 @@
 # Decision-corpus authoring correction — `decision_eval_v1` was not authored via a decision table
 
-**Status (2026-11):** **methodology defect found + fix landed in code; corpus rebuild LANDED** (`decision_eval_v2_subset.jsonl`, 82 domains, PRs #194--#198); **within-family experiment re-run pending** ([#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206)). The
+**Status (2026-11):** **methodology defect found + fix landed in code; corpus rebuild LANDED** (`decision_eval_v2_subset.jsonl`, 82 domains, PRs #194--#198); **within-family experiment re-run pending** ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)). The
 `decision_eval_v1` benchmark — and every result built on it — declared the decision vocabulary and its
 restrictiveness *out-of-band*, decoupled from the platform's decision logic, with **no authored
 decision table**. The current AmberTrace SDK requires a declared decision table and rejects the old
@@ -87,5 +87,5 @@ Note this *supersedes* the earlier GRPO-degeneracy finding on `severity_fail_ope
 
 The corpus rebuild has landed as `decision_eval_v2_subset.jsonl` (82 domains, authored via declared
 decision tables; PRs #194--#198). The remaining step is the **within-family experiment re-run**
-([#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206)): re-run the contagion
+([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)): re-run the contagion
 experiments on the rebuilt corpus, then update or retract the affected writeups against those numbers.

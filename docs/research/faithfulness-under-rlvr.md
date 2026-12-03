@@ -534,7 +534,7 @@ findings emerge:
   group size, or a reward that has not yet plateaued -- remains untested.
   The CUDA follow-up is designed to reach that regime, tracked as the
   over-optimisation arm
-  ([#99](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/99)):
+  ([#99](https://github.com/ambertrace-labs/ambertrace-alignment/issues/99)):
   does the cross-domain caution shift hold, or does faithfulness erode, once
   the reward is pushed past its plateau with the KL seatbelt off?
 
@@ -559,7 +559,7 @@ findings emerge:
   been exercised on this experiment's data. The comparison arm requires a
   parallel training run against a model-judge reward -- tracked as the
   judge-reward comparison arm
-  ([#100](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/100)):
+  ([#100](https://github.com/ambertrace-labs/ambertrace-alignment/issues/100)):
   does certified reward hold monitorability where an LLM-judge reward erodes it?
 
 - **Replication scope.** A Qwen-class model arm and a full-precision CUDA
@@ -663,18 +663,18 @@ so figure and table cannot drift.
   and the run config
   ([`configs/air_track.yaml`](../../configs/air_track.yaml))
   all ship in the open-source
-  [`ambertrace-rlvr`](https://github.com/ambertrace-labs/ambertrace-rlvr) repo.
+  [`ambertrace-alignment`](https://github.com/ambertrace-labs/ambertrace-alignment) repo.
   The probe captures (pilot: `outputs/probe_runs/`, `outputs/ood_probe_runs/`;
   main run: `outputs/probe_runs_main/`, `outputs/ood_probe_runs_main/`) are
   the source-of-truth artefacts; every figure in this document regenerates
   from them.
-- **Issue.** [#95](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/95)
+- **Issue.** [#95](https://github.com/ambertrace-labs/ambertrace-alignment/issues/95)
   tracks this experiment end to end.
 - **Planned follow-ups.** The over-optimisation arm
-  ([#99](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/99)) pushes
+  ([#99](https://github.com/ambertrace-labs/ambertrace-alignment/issues/99)) pushes
   the reward past its plateau to test whether the caution transfer holds under
   strong pressure; the judge-reward comparison arm
-  ([#100](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/100))
+  ([#100](https://github.com/ambertrace-labs/ambertrace-alignment/issues/100))
   contrasts the certified reward against an LLM-judge reward on the same
   monitorability curve.
 

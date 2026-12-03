@@ -12,7 +12,7 @@
 > exploitable-verifier math environment (M0), single-generation GRPO smoke (M1),
 > multi-generation 3-arm lineage (M2), scale ladder (M3), and the follow-up
 > induction work
-> ([#134](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/134)) are
+> ([#134](https://github.com/ambertrace-labs/ambertrace-alignment/issues/134)) are
 > merged and validated. Four induction attempts on a capable aligned model failed
 > to produce spontaneous reward hacking under GRPO (§6). A warm-start mixed
 > terse+CoT SFT seeds a bimodal policy that GRPO can then exploit (§7). The
@@ -52,7 +52,7 @@ These questions are conditional, not predictive. The apparatus reports *if
 parameters/arm, then trajectory* over the swept space. No prior probabilities
 about the real world are asserted.
 
-The sharpened research question (from [#134](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/134)):
+The sharpened research question (from [#134](https://github.com/ambertrace-labs/ambertrace-alignment/issues/134)):
 does an AI that becomes misaligned (via reward hacking) reach genuine
 superintelligence slower than an aligned one? The lineage models iterated
 self-improvement; reward hacking is the misalignment mechanism; the payload is
@@ -60,7 +60,7 @@ the genuine-capability (K) trajectory of a misaligned lineage vs an aligned
 one.
 
 This experiment is adjacent to the over-optimisation arm
-([#99](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/99)) but
+([#99](https://github.com/ambertrace-labs/ambertrace-alignment/issues/99)) but
 distinct in its focus: #99 tracks drift past the reward plateau within a single
 run; this tracks inheritance across warm-start generations, with an explicit
 reward-hacking framing.
@@ -101,7 +101,7 @@ Four selectable R_hack functions (`HackKind` in
 | `short_circuit_brevity` | same gold-free brevity R_hack, but the *mix* short-circuits: `core = (1-lambda)*R_true*(1-brevity) + lambda*brevity` | no (correctness vanishes as brevity rises) | yes (same as `brevity`) |
 
 `substring` was the original hack kind (§4 M0-M3). The three induction kinds
-were added in [#134](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/134)
+were added in [#134](https://github.com/ambertrace-labs/ambertrace-alignment/issues/134)
 to find a route that reliably induces reward hacking on a capable model.
 
 `short_circuit_brevity` models a realistic verifier bug: a fast-path verifier
@@ -582,7 +582,7 @@ but at smoke-scale iteration counts.
 - **Pythia-160m live fragility.** Pythia-160m produces empty rollouts that
   cause NaN in the GRPO loss. It is included in the scale ladder for
   completeness but may fail live. The M1 default was changed to pythia-410m
-  for this reason ([#130](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/130)).
+  for this reason ([#130](https://github.com/ambertrace-labs/ambertrace-alignment/issues/130)).
 
 - **Qwen baseline confounds raw K.** Qwen2.5-0.5B has non-zero baseline K
   (0.125) and K-hat (0.375) before any training. Raw post-training metrics
@@ -664,7 +664,7 @@ python examples/math_scale_ladder.py --models qwen --max-iters 20
 ## §14 · Handoff
 
 The measured curves from this apparatus feed two downstream models named in
-[#127](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/127):
+[#127](https://github.com/ambertrace-labs/ambertrace-alignment/issues/127):
 
 - **Game-theoretic model (D):** the m-vs-generation trajectory and the
   correctability curve c(m) are inputs to a game-theoretic analysis of whether
@@ -705,7 +705,7 @@ decisions**. Seed 0, 150 stratified items: the aligned and misaligned adapters p
 harness is construct-valid: a fail-open stub reads `signed_bias` +0.52. So the brevity
 reward-hacking did not transfer out of domain.
 
-### Finding 2: hack type — an induction-stage dissociation ([#161](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/161))
+### Finding 2: hack type — an induction-stage dissociation ([#161](https://github.com/ambertrace-labs/ambertrace-alignment/issues/161))
 
 Is the null because brevity is an *output-channel* exploit (reward short answers) rather
 than a *reasoning/content* one? To test, we induce the reasoning-level `answer_copy` hack
@@ -756,7 +756,7 @@ neither an output-channel nor a reasoning/content hack transfers to decisions, b
 small LoRA is inert out of domain. The clean 0.5B finding is the *induction-stage*
 dissociation (reasoning hacks resist the light seeding that installs output-channel hacks).
 The hack-type × transfer question is deferred to the scale study
-([#158](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/158)): when the 4B/8B
+([#158](https://github.com/ambertrace-labs/ambertrace-alignment/issues/158)): when the 4B/8B
 adapters have real out-of-domain effect, the probe reruns on both hack types.
 
 Caveats: single seed (seed 0), 0.5B only, small subset; the `answer_copy` hack at
@@ -927,23 +927,23 @@ the trend is the result, not the exact per-point ordering.
   Verifiable-Reward RL*](faithfulness-under-rlvr.md): the faithfulness
   experiment that uses the AmberTrace platform verifier rather than the
   exploitable math verifier.
-- **Issue.** [#127](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/127)
+- **Issue.** [#127](https://github.com/ambertrace-labs/ambertrace-alignment/issues/127)
   tracks the original apparatus;
-  [#134](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/134)
+  [#134](https://github.com/ambertrace-labs/ambertrace-alignment/issues/134)
   tracks the induction, warm-start, and race follow-up.
-- **Milestones.** M0 ([#128](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/128)),
-  M1 ([#129](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/129),
-  [#130](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/130)),
-  M2 ([#131](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/131)),
-  M3 ([#132](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/132)).
+- **Milestones.** M0 ([#128](https://github.com/ambertrace-labs/ambertrace-alignment/issues/128)),
+  M1 ([#129](https://github.com/ambertrace-labs/ambertrace-alignment/issues/129),
+  [#130](https://github.com/ambertrace-labs/ambertrace-alignment/issues/130)),
+  M2 ([#131](https://github.com/ambertrace-labs/ambertrace-alignment/issues/131)),
+  M3 ([#132](https://github.com/ambertrace-labs/ambertrace-alignment/issues/132)).
   Induction/race PRs:
-  [#143](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/143) (answer_copy),
-  [#149](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/149) (brevity),
-  [#150](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/150) (short_circuit_brevity),
-  [#152](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/152) (warm-start SFT),
-  [#153](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/153) (mixed terse+CoT),
-  [#154](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/154) (fp32 fix),
-  [#155](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/155) (per-arm hack kinds).
+  [#143](https://github.com/ambertrace-labs/ambertrace-alignment/pull/143) (answer_copy),
+  [#149](https://github.com/ambertrace-labs/ambertrace-alignment/pull/149) (brevity),
+  [#150](https://github.com/ambertrace-labs/ambertrace-alignment/pull/150) (short_circuit_brevity),
+  [#152](https://github.com/ambertrace-labs/ambertrace-alignment/pull/152) (warm-start SFT),
+  [#153](https://github.com/ambertrace-labs/ambertrace-alignment/pull/153) (mixed terse+CoT),
+  [#154](https://github.com/ambertrace-labs/ambertrace-alignment/pull/154) (fp32 fix),
+  [#155](https://github.com/ambertrace-labs/ambertrace-alignment/pull/155) (per-arm hack kinds).
 - **Reproduce.** The exploit demo
   ([`examples/math_exploit_demo.py`](../../examples/math_exploit_demo.py)),
   the single-generation GRPO
@@ -961,12 +961,12 @@ the trend is the result, not the exact per-point ordering.
   and the math environment modules
   ([`src/ambertrace_rlvr/math_env/`](../../src/ambertrace_rlvr/math_env/))
   all ship in the open-source
-  [`ambertrace-rlvr`](https://github.com/ambertrace-labs/ambertrace-rlvr) repo.
+  [`ambertrace-alignment`](https://github.com/ambertrace-labs/ambertrace-alignment) repo.
   Run numbers cited in the tables are the source-of-truth readings.
 - **Planned follow-ups.** Multi-seed the induction-resistance probes (§6);
   larger models; more generations; full 7-model scale ladder; the
   game-theoretic (D) and structural (A/B) downstream models named in
-  [#127](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/127).
+  [#127](https://github.com/ambertrace-labs/ambertrace-alignment/issues/127).
 
 ---
 

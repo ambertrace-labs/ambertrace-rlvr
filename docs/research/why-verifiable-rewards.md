@@ -73,7 +73,7 @@ certificate is not an explanation generated after the network decided; it *is* t
 decision, re-derived from the rules inside a trusted kernel, so the logical step and
 the epistemic inputs stay separately inspectable.
 
-`ambertrace-rlvr` turns that certificate into a scalar reward. `DefaultRewardShaper`
+`ambertrace-alignment` turns that certificate into a scalar reward. `DefaultRewardShaper`
 reads `proof_checked`, the rejected-fact fraction, and the symbolic trace, and
 combines them into a dense, bounded reward, each component clamped before weighting
 so that a certified, fact-grounded decision scores high and an uncertified or
@@ -84,7 +84,7 @@ prose, carries the credit.
 
 ## §4 · Open by Design
 
-`ambertrace-rlvr` is MIT-licensed and public. The verification *platform* is a
+`ambertrace-alignment` is MIT-licensed and public. The verification *platform* is a
 product; the **bridge from a proof certificate to an RL reward** is infrastructure,
 and infrastructure for trustworthy AI should be inspectable by the people asked to
 trust it. Three reasons the work is done in the open:

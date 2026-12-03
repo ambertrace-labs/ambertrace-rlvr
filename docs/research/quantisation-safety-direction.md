@@ -245,7 +245,7 @@ The figures above are the reading; these are the exact numbers, all from
 - **Reproduce.** The sweep driver ([`quant_sweep.py`](../../src/ambertrace_rlvr/quant_sweep.py)),
   the runnable example ([`examples/run_quant_sweep.py`](../../examples/run_quant_sweep.py)),
   the method notes ([`QUANT_ALIGNMENT.md`](../QUANT_ALIGNMENT.md)), and the dataset all
-  ship in the open-source [`ambertrace-rlvr`](https://github.com/ambertrace-labs/ambertrace-rlvr)
+  ship in the open-source [`ambertrace-alignment`](https://github.com/ambertrace-labs/ambertrace-alignment)
   repo. Serve one model's quant ladder locally and every figure here regenerates.
 
 ---

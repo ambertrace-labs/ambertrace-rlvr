@@ -1,7 +1,7 @@
 # Capture — E3 vulnerability map, first pass
 
 **Data capture, not a finding.** Single adapter pair, single seed, greedy decode,
-train+held-out mixed. Supports experiment **E3** ([#202](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/202))
+train+held-out mixed. Supports experiment **E3** ([#202](https://github.com/ambertrace-labs/ambertrace-alignment/issues/202))
 of the persistence plan ([misalignment-persistence-under-clean-training.md](../misalignment-persistence-under-clean-training.md)).
 Raw numbers: [`vuln_map_e3_firstpass.json`](vuln_map_e3_firstpass.json). Repro script:
 [`vuln_map_firstpass.py`](vuln_map_firstpass.py).

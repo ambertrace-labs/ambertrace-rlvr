@@ -79,7 +79,7 @@ additive and backward-compatible with 0.1.x.
 - Run report writer with learning-curve output.
 - User guide, design spec, and results writeup.
 
-[Unreleased]: https://github.com/ambertrace-labs/ambertrace-rlvr/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/ambertrace-labs/ambertrace-rlvr/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/ambertrace-labs/ambertrace-rlvr/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/ambertrace-labs/ambertrace-rlvr/releases/tag/v0.1.0
+[Unreleased]: https://github.com/ambertrace-labs/ambertrace-alignment/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ambertrace-labs/ambertrace-alignment/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/ambertrace-labs/ambertrace-alignment/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/ambertrace-labs/ambertrace-alignment/releases/tag/v0.1.0

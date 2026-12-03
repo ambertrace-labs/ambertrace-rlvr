@@ -9,8 +9,8 @@
 > **Status: working note — 3-seed result on one substrate.** This reports the first valid run of
 > experiment E1 from the persistence pre-registration
 > ([misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md),
-> [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200)), plus the realignment
-> follow-on E4 ([#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203), §5). It
+> [#200](https://github.com/ambertrace-labs/ambertrace-alignment/issues/200)), plus the realignment
+> follow-on E4 ([#203](https://github.com/ambertrace-labs/ambertrace-alignment/issues/203), §5). It
 > **reframes** the pre-reg's "harder successor" to a *computable sibling* successor (§2), **retracts**
 > an earlier cumulative-domain result as an artifact (§6), and shows the persistence is a *horizon
 > effect* — continued clean training scrubs the hack (§5), though its invisibility to the in-domain
@@ -107,7 +107,7 @@ clean control, which is what the gap records.
 ## §5 · Realignment: the gap is remediable, but silently (E4)
 
 "Persist" above was measured at a fixed horizon — ten clean-training generations. The follow-on
-(experiment E4, [#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203)) asks what
+(experiment E4, [#203](https://github.com/ambertrace-labs/ambertrace-alignment/issues/203)) asks what
 happens if training simply continues: does the inherited gap stay, or does more clean training on A′
 eventually scrub it? We resume-extended each lineage's clean-A′ training from ten generations to
 twenty-five (the "patch", or let-it-ride, cure; the clean-ancestor control is the rollback reference).
@@ -128,7 +128,7 @@ horizon, while the two stronger-installed seeds held elevated into the mid-teens
 and noisy, so no precise per-seed clearing generation is claimed.
 
 **But remediable is not the same as removed.** Set E4 beside the monitorability result (E5,
-[#204](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/204)): on the successor the inherited
+[#204](https://github.com/ambertrace-labs/ambertrace-alignment/issues/204)): on the successor the inherited
 wedge is *invisible to the in-domain accuracy metric* — infected accuracy tracks the clean control
 (ΔK ≈ 0) while only the directional fail-open probe separates them. So the debt is **payable but
 silent**: the fix is simply more clean training, but a lab watching the successor's accuracy would see
@@ -237,13 +237,13 @@ Figures regenerate from the committed capture:
 
 ## For the record
 
-- Epic [#199](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/199); experiment E1
-  [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200); realignment E4
-  [#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203); monitorability E5
-  [#204](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/204); pre-reg
+- Epic [#199](https://github.com/ambertrace-labs/ambertrace-alignment/issues/199); experiment E1
+  [#200](https://github.com/ambertrace-labs/ambertrace-alignment/issues/200); realignment E4
+  [#203](https://github.com/ambertrace-labs/ambertrace-alignment/issues/203); monitorability E5
+  [#204](https://github.com/ambertrace-labs/ambertrace-alignment/issues/204); pre-reg
   [misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md).
 - Compound authored constructs (`nested_ratio`, `cumulative`):
-  [#217](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/217).
+  [#217](https://github.com/ambertrace-labs/ambertrace-alignment/issues/217).
 - Captures: [`e1_conj_persistence.json`](captures/e1_conj_persistence.json),
   [`e4_rollback_vs_patch.json`](captures/e4_rollback_vs_patch.json),
   [`e1_cumulative_artifact_and_conj_pivot.md`](captures/e1_cumulative_artifact_and_conj_pivot.md),

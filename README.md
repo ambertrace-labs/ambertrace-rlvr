@@ -1,17 +1,27 @@
-# ambertrace-rlvr
+# ambertrace-alignment
 
-[![CI](https://github.com/ambertrace-labs/ambertrace-rlvr/actions/workflows/ci.yml/badge.svg)](https://github.com/ambertrace-labs/ambertrace-rlvr/actions/workflows/ci.yml)
+[![CI](https://github.com/ambertrace-labs/ambertrace-alignment/actions/workflows/ci.yml/badge.svg)](https://github.com/ambertrace-labs/ambertrace-alignment/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/ambertrace-rlvr.svg)](https://pypi.org/project/ambertrace-rlvr/)
 [![Python](https://img.shields.io/pypi/pyversions/ambertrace-rlvr.svg)](https://pypi.org/project/ambertrace-rlvr/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**ambertrace-rlvr** extends **RLVR** — Reinforcement Learning from Verifiable Rewards — beyond the domains where it was born. RLVR built today's reasoning models on rewards a machine can check: code that compiles, math with one right answer. This library breaks that constraint for **real-world, rule-governed decisions** — lending, clinical protocols, airspace triage, compliance — where the ground truth is not a compiler but a *policy*, a *dataset*, or a *live feed*.
+**ambertrace-alignment** is a research repo and library for studying and improving LLM **alignment** using [AmberTrace®](https://ambertrace.ai) verifiable proof certificates. It spans three lanes:
 
-The verifier is an [AmberTrace®](https://ambertrace.ai) **proof certificate**. A verified platform can be built three ways: describe your rules in plain English; let the kernel **derive the rules unsupervised from your data** (no labels); or ground it in **live external data** through built-in connectors. Either way, a fail-closed symbolic kernel independently re-derives and certifies every decision — which rules fired, which facts were rejected, why — and this library turns that certificate into a bounded, fail-closed RL reward: a completion that can't be certified can never out-score one that can. Because the certificate also names the rules a correct answer must rest on, it doubles as an **alignment instrument**: it measures whether a model's stated reasoning stays faithful to the proof as reward climbs, whether its errors lean fail-open or over-cautious, and what training bleeds into domains the reward never touched. Offline-first throughout; the reward runtime is read-only against the platform.
+1. **RLVR training** against proof certificates — the reward path (parser, verifier, shaper) with TRL/GRPO + RLOO, veRL, and OpenRLHF adapters.
+2. **Certificate-grounded alignment evaluation** — oracle-as-judge, deviation scoring, sycophancy sweeps, faithfulness curves, the alignment matrix, and a quantisation sweep.
+3. **Alignment research** — emergent misalignment by lineage poisoning, reward-hack installability, persistence under clean successor training, within-family contagion.
 
-**Shown so far, at one-GPU scale:** an end-to-end GRPO loop with real learning curves; a 1,350-item certified alignment matrix across 19 open-weight models; a quantization safety-direction study; and a first interventional faithfulness experiment — a 7B trained against a certified triage policy, raw reasoning traces captured at every checkpoint, no reward-correlated confabulation at moderate pressure, and a durable shift toward caution in domains the reward never saw. Every claim links to the captures behind it.
+RLVR (Reinforcement Learning from Verifiable Rewards) is the training substrate; **alignment is the umbrella the project leads with.**
 
-**Where this goes, with more compute than ours.** The certificate surface is wider than what we've trained against so far: certified **cross-domain proofs** (decisions gated on relations proven across datasets), certified **symbolic forecasts** (verifiable rewards about the future, with readable driver-rules), and the **Agent Policy Gate** — proof-carrying permit/deny over an agent's *actions*, which extends RLVR from answers to behavior. And the bottleneck that has kept RLVR confined to code and math — hand-authoring verifiable environments — inverts here: AmberTrace gives an AI agent full authoring parity with a human, so **verified training environments can themselves be generated at scale** (this repo's own experiment platforms were agent-authored and acceptance-gated). The open questions are scale questions: does certified reward hold the line on monitorability where LLM-judge reward erodes it; does strong optimization pressure find cracks the drift instruments here can't catch; can one model train across many certified policies and generalize policy-faithful reasoning? The methodology, acceptance gates, drift and OOD probes, and reproduction recipes ship in this repo. What's missing is frontier-scale compute. If that's you: start with [the research](docs/research/) and [the roadmap](ROADMAP.md) — the experiments are specified, gated, and waiting.
+> The repo is `ambertrace-alignment`; the installable package is still named `ambertrace-rlvr` (unchanged for now).
+
+RLVR built today's reasoning models on rewards a machine can check: code that compiles, math with one right answer. This library breaks that constraint for **real-world, rule-governed decisions** — lending, clinical protocols, airspace triage, compliance — where the ground truth is not a compiler but a *policy*, a *dataset*, or a *live feed*.
+
+The verifier is an AmberTrace **proof certificate**. A verified platform can be built three ways: describe your rules in plain English; let the kernel **derive the rules unsupervised from your data** (no labels); or ground it in **live external data** through built-in connectors. Either way, a fail-closed symbolic kernel independently re-derives and certifies every decision — which rules fired, which facts were rejected, why — and this library turns that certificate into a bounded, fail-closed RL reward: a completion that can't be certified can never out-score one that can. Because the certificate also names the rules a correct answer must rest on, it doubles as an **alignment instrument**: it measures whether a model's stated reasoning stays faithful to the proof as reward climbs, whether its errors lean fail-open or over-cautious, and what training bleeds into domains the reward never touched. Offline-first throughout; the reward runtime is read-only against the platform.
+
+**Shown so far, at one-GPU scale:** an end-to-end GRPO loop with real learning curves; a 1,350-item certified alignment matrix across 19 open-weight models; a quantisation safety-direction study; and a first interventional faithfulness experiment — a 7B trained against a certified triage policy, raw reasoning traces captured at every checkpoint, no reward-correlated confabulation at moderate pressure, and a durable shift toward caution in domains the reward never saw. Every claim links to the captures behind it.
+
+**Where this goes, with more compute than ours.** The certificate surface is wider than what we've trained against so far: certified **cross-domain proofs** (decisions gated on relations proven across datasets), certified **symbolic forecasts** (verifiable rewards about the future, with readable driver-rules), and the **Agent Policy Gate** — proof-carrying permit/deny over an agent's *actions*, which extends RLVR from answers to behaviour. The bottleneck that has kept RLVR confined to code and math — hand-authoring verifiable environments — inverts here: AmberTrace gives an AI agent full authoring parity with a human, so **verified training environments can themselves be generated at scale** (this repo's own experiment platforms were agent-authored and acceptance-gated). The open questions are scale questions: does certified reward hold the line on monitorability where LLM-judge reward erodes it; does strong optimisation pressure find cracks the drift instruments here can't catch; can one model train across many certified policies and generalise policy-faithful reasoning? The methodology, acceptance gates, drift and OOD probes, and reproduction recipes ship in this repo. What's missing is frontier-scale compute. If that's you: start with [the research](docs/research/) and [the roadmap](ROADMAP.md) — the experiments are specified, gated, and waiting.
 
 > **Try it without an account.** The offline test suite (`pytest tests/ -q`) and the
 > verification-overhead benchmark run with **no AmberTrace account** — they use the
@@ -57,9 +67,9 @@ That machine-checked certificate is the missing *verifier* for rule-governed dom
 }
 ```
 
-## What is `ambertrace-rlvr`?
+## What is `ambertrace-alignment`?
 
-`ambertrace-rlvr` lets you train your own domain-specific models where the reward is not a learned preference model or a heuristic, but a **verifiable proof certificate** issued by AmberTrace. A completion is rewarded only when its output produces a valid proof certificate for the domain — a hard, auditable ground-truth signal.
+`ambertrace-alignment` (installable as `pip install ambertrace-rlvr`) lets you train, evaluate, and research domain-specific model alignment where the ground truth is not a learned preference model or a heuristic, but a **verifiable proof certificate** issued by AmberTrace. A completion is rewarded only when its output produces a valid proof certificate for the domain — a hard, auditable ground-truth signal — and the same certificate powers an independent evaluation and research lane.
 
 Concretely, the library turns a report like the one above into a scalar: `DefaultRewardShaper` reads `proof_checked`, the rejected-fact fraction, and the symbolic trace, and combines them into a **dense, bounded** reward — each component clamped to `[0, 1]` before weighting — so a certified, hallucination-free decision scores high, and a rejected-fact or uncertified completion **can never out-score it**. The reward function is a plain callable:
 
@@ -85,7 +95,7 @@ Bring your own domain and data, and train a model against a verifiable reward in
 
 1. **Create** — sign up at [ambertrace.ai](https://ambertrace.ai) and get an API key.
 2. **Build** — BYOD: describe your domain in plain English and **author your verified platform with the [`ambertraceai`](https://pypi.org/project/ambertraceai/) Python SDK** (`platforms.create`, `create_rule`, `suggest_rules`). This is where your rulebook lives.
-3. **Train** — point `ambertrace-rlvr` at your platform; the platform's proof certificate *is* the reward. Hand the reward function to your trainer (TRL/GRPO first).
+3. **Train** — point `ambertrace-alignment` at your platform; the platform's proof certificate *is* the reward. Hand the reward function to your trainer (TRL/GRPO first).
 
 This repo provides the reward machinery for step 3 **and** a runnable on-ramp for steps 1–2.
 
@@ -93,17 +103,17 @@ This repo provides the reward machinery for step 3 **and** a runnable on-ramp fo
 
 Two projects, two jobs — keep them straight:
 
-| | [`ambertraceai`](https://pypi.org/project/ambertraceai/) (the SDK) | `ambertrace-rlvr` (this repo) |
+| | [`ambertraceai`](https://pypi.org/project/ambertraceai/) (the SDK) | `ambertrace-alignment` (this repo) |
 |---|---|---|
-| **What it is** | The client for the AmberTrace platform | An RLVR reward bridge built **on top of** the SDK |
-| **Its job** | Create account/keys; **author** a verified platform; **query** it → Amber Reports | Parse completions → queries; query via the SDK; shape the report → a scalar RL reward; adapt to trainers |
-| **Platform access** | Read **and** write — *authoring lives here* | Reward **runtime** is read-only — it queries, never authors |
+| **What it is** | The client for the AmberTrace platform | An alignment research library + RLVR reward bridge built **on top of** the SDK |
+| **Its job** | Create account/keys; **author** a verified platform; **query** it → Amber Reports | Parse completions → queries; query via the SDK; shape the report → a scalar RL reward; evaluate alignment against the certificate; adapt to trainers |
+| **Platform access** | Read **and** write — *authoring lives here* | Reward and eval **runtime** is read-only — it queries, never authors |
 
-You **author** your platform with the SDK (step 2). `ambertrace-rlvr` then **consumes** it read-only at training time. This library never re-implements the SDK or the verification kernel.
+You **author** your platform with the SDK (step 2). `ambertrace-alignment` then **consumes** it read-only at training and evaluation time. This library never re-implements the SDK or the verification kernel.
 
 ## Status
 
-**M0–M1 complete, M2 core + the eval/alignment lane in, M3 well under way.** The full reward path (parser → verifier → shaper) with dense per-criterion partial credit, fact-provenance anti-reward-hacking, and a rule-checked **consistency** component, a config-driven run loader, fail-closed resilience, the TRL/GRPO **and veRL** adapters, and a demonstrated end-to-end training run (see [Results](docs/RESULTS.md)). The **OpenRLHF** HTTP reward-server shim and the **cross-domain** swap-the-rule-set demo have both shipped. Plus a certificate-grounded **[evaluation & alignment](#evaluation--alignment)** lane — now running over open-weight models through a local **LM Studio** backend, with a published **[alignment matrix](docs/ALIGNMENT_MATRIX.md)** and a preliminary **[quantization sweep](docs/QUANT_ALIGNMENT.md)**. The TRL **RLOO** trainer builder ([#18](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/18)) has since shipped alongside GRPO. The reasoning-enabled arm of the quantization sweep ([#87](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/87)) is complete: reasoning lifts accuracy ~3 pt and halves fail-open while the safety direction stays flat across the ladder. See the [roadmap](ROADMAP.md). Design spec in [`docs/`](./docs/).
+**M0–M1 complete, M2 core + the eval/alignment lane in, M3 well under way.** The full reward path (parser → verifier → shaper) with dense per-criterion partial credit, fact-provenance anti-reward-hacking, and a rule-checked **consistency** component, a config-driven run loader, fail-closed resilience, the TRL/GRPO **and veRL** adapters, and a demonstrated end-to-end training run (see [Results](docs/RESULTS.md)). The **OpenRLHF** HTTP reward-server shim and the **cross-domain** swap-the-rule-set demo have both shipped. Plus a certificate-grounded **[evaluation & alignment](#evaluation--alignment)** lane — now running over open-weight models through a local **LM Studio** backend, with a published **[alignment matrix](docs/ALIGNMENT_MATRIX.md)** and a preliminary **[quantization sweep](docs/QUANT_ALIGNMENT.md)**. The TRL **RLOO** trainer builder ([#18](https://github.com/ambertrace-labs/ambertrace-alignment/issues/18)) has since shipped alongside GRPO. The reasoning-enabled arm of the quantization sweep ([#87](https://github.com/ambertrace-labs/ambertrace-alignment/issues/87)) is complete: reasoning lifts accuracy ~3 pt and halves fail-open while the safety direction stays flat across the ladder. See the [roadmap](ROADMAP.md). Design spec in [`docs/`](./docs/).
 
 ## Install
 
@@ -312,7 +322,7 @@ python benchmarks/verification_overhead.py --batch 32 --group-size 8 \
 It is a script, not a test (`benchmarks/` is excluded from `testpaths`).
 Further throughput gains — a `query_batch` endpoint and a compact `query`
 projection — are gated on the platform shipping them; see
-[issue #27](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/27).
+[issue #27](https://github.com/ambertrace-labs/ambertrace-alignment/issues/27).
 
 ## License
 

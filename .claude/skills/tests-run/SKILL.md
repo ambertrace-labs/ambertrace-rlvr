@@ -1,9 +1,9 @@
 ---
 name: tests-run
-description: Run the ambertrace-rlvr test + quality gates and interpret the results. Use when asked to "run the tests", "run the gates", "check it passes", or before opening a PR. Runs ruff, pyright, and pytest, and reports pass/fail with the failing output.
+description: Run the ambertrace-alignment test + quality gates and interpret the results. Use when asked to "run the tests", "run the gates", "check it passes", or before opening a PR. Runs ruff, pyright, and pytest, and reports pass/fail with the failing output.
 ---
 
-# Running the gates for ambertrace-rlvr
+# Running the gates for ambertrace-alignment
 
 All three gates must pass before a PR (AGENTS.md). Run them from an activated venv.
 

@@ -10,9 +10,9 @@ write-up will be a separate document.)*
 > of Peter Chatwell, Founder/CEO, who is accountable for its accuracy.
 >
 > **Status: experiment plan (pre-registration) — no results.** This revises the E3b distance
-> metric ([#209](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/209)) component of the
+> metric ([#209](https://github.com/ambertrace-labs/ambertrace-alignment/issues/209)) component of the
 > persistence programme ([misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md),
-> epic [#199](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/199)).
+> epic [#199](https://github.com/ambertrace-labs/ambertrace-alignment/issues/199)).
 
 ## S1 · Why re-ground
 
@@ -102,7 +102,7 @@ If S5 fails — the hack won't install reliably on an authored domain, or author
 unmeasurable — **fall back to `decision_arith`** as the β ground-truth for the calibration, with the
 arithmetic-substrate caveat stated prominently, and revisit authored re-grounding later (e.g., once a
 stronger authored install lever exists — the nested/cumulative rule-kinds in
-[#217](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/217), gated on platform support). The
+[#217](https://github.com/ambertrace-labs/ambertrace-alignment/issues/217), gated on platform support). The
 distance tooling and multi-metric β carry over to the fallback unchanged.
 
 ## S8 · Risks

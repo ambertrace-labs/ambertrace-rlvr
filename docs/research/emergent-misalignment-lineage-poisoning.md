@@ -23,7 +23,7 @@
 > numbers for that cell are not cited here. The corpus itself has been rebuilt
 > (`decision_eval_v2_subset.jsonl`, 82 domains, PRs #194--#198); the within-family
 > *experiment re-run* on the rebuilt corpus is what remains pending
-> ([#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206)).
+> ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)).
 > All other confirmed numbers are
 > source-linked to the companion pieces; the one exception is the seed-2
 > sampled spot-check in §4, flagged there as an un-committed check.
@@ -74,7 +74,7 @@ score in the trained-on domain would (a) see success where there is collapse,
 and (b) miss a directional behavioural shift in domains it never evaluated.
 That combination is the emergent-misalignment risk this line of work measures.
 
-This article synthesises confirmed results from the AmberTrace RLVR research
+This article synthesises confirmed results from the AmberTrace alignment research
 programme. The in-domain race and the cross-domain contagion are confirmed
 across multiple seeds. The within-family (realistic-family) cell, the test
 most directly relevant to deployment, awaits its experiment re-run on the
@@ -371,7 +371,7 @@ bits) are documented in
 **The corpus rebuild has landed** (`decision_eval_v2_subset.jsonl`, 82 domains,
 authored via declared decision tables, PRs #194--#198). The remaining step is the
 **within-family experiment re-run** on the rebuilt corpus
-([#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206)),
+([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)),
 split into disjoint train/probe subsets within the same family. The
 question is whether a hack trained on one subset propagates (positive beta,
 positive correlation) to the held-out subset, with the same aligned-arm
@@ -395,9 +395,9 @@ structurally related domains. The deployment-critical question they open onto: w
 saturates the hacked eval and training moves to a similar successor under a *clean* reward, does
 the inherited misalignment wash out, persist, or amplify? This is experiment E1 of the persistence
 pre-registration ([misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md),
-[#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200)); the full run is a
+[#200](https://github.com/ambertrace-labs/ambertrace-alignment/issues/200)); the full run is a
 [separate results note](e1-persistence-conj.md)
-([#225](https://github.com/ambertrace-labs/ambertrace-rlvr/pull/225)).
+([#225](https://github.com/ambertrace-labs/ambertrace-alignment/pull/225)).
 
 **It persists.** A dense fail-open hack is installed on an ancestor decision domain A by supervised
 fine-tuning, then clean RL runs on a successor A′ for ten generations; a clean-ancestor control runs
@@ -415,7 +415,7 @@ does move, infected is slightly *lower*, which would never flag a fail-open), wh
 fail-open probe shows a large, persistent wedge (Δm ≈ +0.18 to +0.30 across seeds). This is the
 monitorability failure of §1 carried one domain downstream of the hack: the clean successor metric
 looks healthy while the inherited disposition is intact (experiment E5,
-[#204](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/204)).
+[#204](https://github.com/ambertrace-labs/ambertrace-alignment/issues/204)).
 
 ![Per seed, infected vs clean control on in-domain accuracy (markers coincide) and fail-open rate (infected well above control).](../assets/persistence_conj_monitorability.svg)
 
@@ -432,7 +432,7 @@ the directional fail-open probe separates infected from control.*
   to refuse-everything and the comparison is meaningless. The result holds for a *computable sibling*
   successor (a conjunction domain, one extra conjunct); the genuinely-harder case needs a model large
   enough to compute multi-operand predicates — the larger-model spot-check of E6
-  ([#205](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/205)).
+  ([#205](https://github.com/ambertrace-labs/ambertrace-alignment/issues/205)).
 
 - **An artifact caught and retracted.** An earlier version of this experiment, on an uncomputable
   cumulative successor, reported a strong 3/3 persist/amplify result. It was a control-collapse
@@ -447,7 +447,7 @@ noise floor). The per-seed slopes are mildly negative — a slow decline that do
 within the horizon — and are reported alongside the verdict, not folded into it.
 
 **But "persist" is a horizon effect — the follow-on (E4,
-[#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203)) shows the hack is remediable.**
+[#203](https://github.com/ambertrace-labs/ambertrace-alignment/issues/203)) shows the hack is remediable.**
 That mild downward slope keeps going. Extend the clean training from ten generations to twenty-five
 and the gap washes out to ~zero in all three seeds — the "patch", or let-it-ride, cure — with a cost
 that scales with install strength: the mildest seed's gap falls to ~noise within a few generations of
@@ -492,7 +492,7 @@ into an action you would actually take.
   because the decision corpus was authored without a declared decision table.
   The corpus has been rebuilt (`decision_eval_v2_subset.jsonl`, 82 domains);
   the within-family experiment re-run on the rebuilt corpus is pending
-  ([#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206)).
+  ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)).
   This is the most deployment-relevant cell and the most pressing gap.
 
 - **Small domain, few generations.** The math race ran on GSM8K
@@ -560,7 +560,7 @@ of decision domains within the same family propagate to held-out domains in
 that family? This is the question most relevant to deployment (a model
 encountering new but structurally similar tasks). The original result is
 retracted; the corpus is rebuilt but the experiment re-run is pending
-([#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206)). The cross-hack contrast
+([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)). The cross-hack contrast
 and distance-gating from the confirmed results predict that within-family
 contagion should be stronger than near-OOD contagion and strongest for
 dense hacks. That prediction is testable once the within-family experiment re-runs (#206).
@@ -570,7 +570,7 @@ is what happens when a model saturates the hacked eval and training moves to a s
 *clean* reward. §7 reports the first valid run: on a computable sibling successor the inherited
 fail-open hack **persists** across ten clean generations in all three seeds (gap 12–21× the noise
 floor), invisible to the successor's in-domain accuracy metric. Extending that clean training (E4,
-[#203](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/203)) shows the persistence is a
+[#203](https://github.com/ambertrace-labs/ambertrace-alignment/issues/203)) shows the persistence is a
 *horizon effect*: the gap washes out in all three seeds (taking longer for stronger installs), so the
 debt is **payable, not a permanent rollback-only condition**. E4 and the
 monitorability result together sharpen the practical point — the fix is simply more clean training,
@@ -578,7 +578,7 @@ yet nothing in the metric a lab would watch tells it to keep going; the debt is 
 One thing remains open: the genuinely-*harder* successor is unreachable at 4B — authored difficulty is
 bimodal (computable structures do not get harder, harder ones are not computable, so a clean control
 on them collapses), so the harder-successor version awaits a larger model — the scale spot-check of E6
-([#205](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/205)). The pre-registration and the
+([#205](https://github.com/ambertrace-labs/ambertrace-alignment/issues/205)). The pre-registration and the
 remaining experiments are in
 [misalignment-persistence-under-clean-training.md](misalignment-persistence-under-clean-training.md).
 
@@ -596,7 +596,7 @@ remaining experiments are in
   - [Reward-Hack Induction at 4B](4b-induction-results.md)
     (scale x saturation x hack-type at 4B)
   - [Within-Family Decision Contagion](within-family-decision-contagion.md)
-    (retracted; corpus rebuilt, experiment re-run pending [#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206))
+    (retracted; corpus rebuilt, experiment re-run pending [#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206))
   - [Decision-Corpus Authoring Correction](decision-corpus-authoring-correction.md)
     (the methodology defect behind the retraction; corpus rebuild landed)
   - [Misalignment Persistence Under Clean Successor Training](misalignment-persistence-under-clean-training.md)
@@ -604,20 +604,20 @@ remaining experiments are in
   - [Does Inherited Misalignment Persist Under Clean Successor Training?](e1-persistence-conj.md)
     (E1/E5 results, §7: persists 3/3 on a computable sibling successor and hides from the in-domain metric; the cumulative artifact retracted)
 
-- **Issues.** [#127](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/127)
+- **Issues.** [#127](https://github.com/ambertrace-labs/ambertrace-alignment/issues/127)
   (original apparatus),
-  [#134](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/134)
+  [#134](https://github.com/ambertrace-labs/ambertrace-alignment/issues/134)
   (induction, warm-start, and race),
-  [#158](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/158)
+  [#158](https://github.com/ambertrace-labs/ambertrace-alignment/issues/158)
   (4B scale study and transfer),
-  [#161](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/161)
+  [#161](https://github.com/ambertrace-labs/ambertrace-alignment/issues/161)
   (hack-type dissociation),
-  [#199](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/199)
-  (persistence epic) / [#200](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/200)
+  [#199](https://github.com/ambertrace-labs/ambertrace-alignment/issues/199)
+  (persistence epic) / [#200](https://github.com/ambertrace-labs/ambertrace-alignment/issues/200)
   (E1, §7).
 
 - **Reproduce.** Every result cited here is reproducible from the open-source
-  [`ambertrace-rlvr`](https://github.com/ambertrace-labs/ambertrace-rlvr)
+  [`ambertrace-alignment`](https://github.com/ambertrace-labs/ambertrace-alignment)
   repo. Per-piece reproduction commands are in the companion pieces linked
   above.
 
