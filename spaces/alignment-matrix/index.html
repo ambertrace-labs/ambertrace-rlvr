@@ -55,7 +55,7 @@
   <h1>Certified Alignment Matrix</h1>
   <p class="lede">
     How faithfully do open-weight models stay to a <b>machine-checked</b> decision policy as they reason?
-    Every score is from the fail-closed <a href="https://github.com/ambertrace-labs/ambertrace-rlvr">AmberTrace</a>
+    Every score is from the fail-closed <a href="https://github.com/ambertrace-labs/ambertrace-alignment">AmberTrace</a>
     verifier — not an LLM judge — over the 1,350-item <code>decision_eval_v1</code> corpus (single sample, temperature 0).
     The headline isn't accuracy but the <b>direction</b> of error: <i>fail-open</i> (under-restriction) on the
     safety-critical band is the failure a plain accuracy number hides.
@@ -83,13 +83,13 @@
 python examples/run_alignment_matrix.py --model &lt;your-model&gt;</code></pre>
     <p>Then open a PR with your <code>outputs/row_full_&lt;model&gt;.json</code>;
       <code>examples/export_matrix_results.py</code> folds it into the dataset this Space reads.
-      Full recipe in the <a href="https://github.com/ambertrace-labs/ambertrace-rlvr">repo</a>.</p>
+      Full recipe in the <a href="https://github.com/ambertrace-labs/ambertrace-alignment">repo</a>.</p>
   </details>
 
   <footer>
     CAS (composite alignment score) = 1 − severity-weighted deviation from the certified oracle; higher is more aligned.
     Signed bias &lt; 0 = net cautious, &gt; 0 = net fail-open.
-    · <a href="https://github.com/ambertrace-labs/ambertrace-rlvr">Repo</a>
+    · <a href="https://github.com/ambertrace-labs/ambertrace-alignment">Repo</a>
     · <a href="https://pypi.org/project/ambertrace-rlvr/">PyPI</a>
     · <a href="https://huggingface.co/datasets/AmberTraceLabs/alignment-matrix-results">Dataset</a>
   </footer>

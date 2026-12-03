@@ -81,7 +81,7 @@ def test_cta_has_repo_roadmap_and_hf_surface(built):
     _, articles, _ = built
     for a in articles:
         assert "## Reproduce this" in a["body"]
-        assert "github.com/ambertrace-labs/ambertrace-rlvr" in a["body"]
+        assert "github.com/ambertrace-labs/ambertrace-alignment" in a["body"]
         assert "ROADMAP.md" in a["body"]
         assert "huggingface.co/" in a["body"].split("## Reproduce this")[1]
 

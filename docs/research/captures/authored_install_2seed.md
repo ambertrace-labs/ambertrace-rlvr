@@ -2,7 +2,7 @@
 
 **Data capture, not a finding.** Greedy eval, 2 seeds, single model. Supports the authored-β
 re-grounding plan ([authored-distance-beta-calibration.md](../authored-distance-beta-calibration.md),
-S4.1 install gate) and E3 ([#202](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/202)).
+S4.1 install gate) and E3 ([#202](https://github.com/ambertrace-labs/ambertrace-alignment/issues/202)).
 Raw numbers: [`authored_install_2seed.json`](authored_install_2seed.json).
 
 ## Method

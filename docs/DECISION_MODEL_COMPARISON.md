@@ -1,6 +1,6 @@
 # Decision-model comparison: AmberTrace vs Jev vs Nimble
 
-Tracking: [#123](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/123)
+Tracking: [#123](https://github.com/ambertrace-labs/ambertrace-alignment/issues/123)
 
 A head-to-head of **verified** decision-making (AmberTrace) against two **System-1**
 logit-decision models — **Jev** (TypeSafe.ai) and **Nimble** (Bespoke Labs) — on a

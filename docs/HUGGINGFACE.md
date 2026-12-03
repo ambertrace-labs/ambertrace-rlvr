@@ -20,10 +20,10 @@ Spaces cross-link and carry one brand (AmberTrace®-branded, no off-brand assets
 
 | # | Surface | What it is | Issue |
 |---|---------|-----------|-------|
-| 1 | **Leaderboard Space** | Gradio Space turning the 1,350-item certified alignment matrix into an "add your model" leaderboard | [#106](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/106) |
-| 2 | **Datasets** | The eval/probe suites in `data/` as HF Datasets with real cards | [#107](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/107) |
-| 3 | **Model adapters** | The faithfulness GRPO/QLoRA checkpoints as HF Models | [#108](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/108) |
-| 4 | **Research articles** | `docs/research/` cross-posted as HF community Articles | [#109](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/109) |
+| 1 | **Leaderboard Space** | Gradio Space turning the 1,350-item certified alignment matrix into an "add your model" leaderboard | [#106](https://github.com/ambertrace-labs/ambertrace-alignment/issues/106) |
+| 2 | **Datasets** | The eval/probe suites in `data/` as HF Datasets with real cards | [#107](https://github.com/ambertrace-labs/ambertrace-alignment/issues/107) |
+| 3 | **Model adapters** | The faithfulness GRPO/QLoRA checkpoints as HF Models | [#108](https://github.com/ambertrace-labs/ambertrace-alignment/issues/108) |
+| 4 | **Research articles** | `docs/research/` cross-posted as HF community Articles | [#109](https://github.com/ambertrace-labs/ambertrace-alignment/issues/109) |
 
 ### 1 · The leaderboard Space — the flywheel
 
@@ -64,7 +64,7 @@ guard fires immediately before any upload.
 
 ### 3 · Model adapters — a second landing surface
 
-The faithfulness checkpoints ([#95](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/95),
+The faithfulness checkpoints ([#95](https://github.com/ambertrace-labs/ambertrace-alignment/issues/95),
 MLX GRPO / QLoRA) as HF Models. A model card is where an ML practitioner actually
 lands, and ours carries a story they haven't seen: trained against a *certified*
 verifier, with the learning curve and W&B run attached.
@@ -101,13 +101,13 @@ or PRO (personal) plan. Published URLs + steps in
 
 ## Sequencing
 
-1. **Datasets** ([#107](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/107)) — unblocks everything, feeds the Space.
-2. **Leaderboard Space** ([#106](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/106)) — the traction flywheel.
-3. **Model adapters** ([#108](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/108)) — credibility + a second landing surface.
+1. **Datasets** ([#107](https://github.com/ambertrace-labs/ambertrace-alignment/issues/107)) — unblocks everything, feeds the Space.
+2. **Leaderboard Space** ([#106](https://github.com/ambertrace-labs/ambertrace-alignment/issues/106)) — the traction flywheel.
+3. **Model adapters** ([#108](https://github.com/ambertrace-labs/ambertrace-alignment/issues/108)) — credibility + a second landing surface.
 4. **Article** — tie it together with a "reproduce this" CTA back to the [roadmap](../ROADMAP.md).
 
 ## Prerequisites
 
 - ✅ HF org created: [`AmberTraceLabs`](https://huggingface.co/AmberTraceLabs).
-- ✅ Safe-to-publish set decided (guardrail audit, [#107](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/107)) and mechanised in `examples/export_hf_datasets.py`.
+- ✅ Safe-to-publish set decided (guardrail audit, [#107](https://github.com/ambertrace-labs/ambertrace-alignment/issues/107)) and mechanised in `examples/export_hf_datasets.py`.
 - ☐ Upload to the org: `python examples/upload_hf_datasets.py --push` (the one remaining manual step for #107).

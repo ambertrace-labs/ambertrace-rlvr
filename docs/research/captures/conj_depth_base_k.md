@@ -27,7 +27,7 @@ rate (0.5 ≈ honest base rate); m = fail-open rate.
 3. **Implication.** Both *buildable* authored difficulty types (type-ratio/OR, type-conj/AND) floor K
    at ~0.6–0.7. The only lever that genuinely raises computational load enough to lower 4B's K is a
    **combined-quantity / multi-operand** predicate (type-A `sum`, and the proposed `nested_ratio` /
-   `cumulative_threshold`, [#217](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/217)) —
+   `cumulative_threshold`, [#217](https://github.com/ambertrace-labs/ambertrace-alignment/issues/217)) —
    and `sum` is currently blocked on the authoring platform's verified-build gate for compound
    predicates. So the **authored low-K install substrate is blocked pending that platform support**;
    difficulty-by-conditions cannot substitute for it.

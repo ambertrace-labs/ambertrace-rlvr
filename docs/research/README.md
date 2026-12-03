@@ -10,7 +10,7 @@ regenerating from the captures.
 
 **On Hugging Face.** This corpus is [**published as HF Blog Articles**](https://huggingface.co/AmberTraceLabs)
 under `AmberTraceLabs` — the last surface of the [distribution lane](../HUGGINGFACE.md)
-([#109](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/109)). Each links back
+([#109](https://github.com/ambertrace-labs/ambertrace-alignment/issues/109)). Each links back
 to the [datasets](https://huggingface.co/AmberTraceLabs), the
 [leaderboard Space](https://huggingface.co/spaces/AmberTraceLabs/certified-alignment-matrix),
 and the [faithfulness Model](https://huggingface.co/AmberTraceLabs/olmo-3-7b-air-track-faithfulness).
@@ -108,7 +108,7 @@ active working notes rather than published articles — cite with their status i
   unvalidated frame. The corpus has been rebuilt (`decision_eval_v2_subset.jsonl`,
   82 domains, PRs #194--#198); do not cite the within-family numbers pending the
   experiment re-run on the rebuilt corpus
-  ([#206](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/206)).
+  ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)).
 
 - **[Decision-Corpus Authoring Correction](decision-corpus-authoring-correction.md).**
   The methodology defect behind the retraction, and the corrected decision-table

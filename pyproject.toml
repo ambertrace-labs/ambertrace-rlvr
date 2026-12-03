@@ -28,10 +28,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ambertrace-labs/ambertrace-rlvr"
-Repository = "https://github.com/ambertrace-labs/ambertrace-rlvr"
-Issues = "https://github.com/ambertrace-labs/ambertrace-rlvr/issues"
-Documentation = "https://github.com/ambertrace-labs/ambertrace-rlvr/tree/main/docs"
+Homepage = "https://github.com/ambertrace-labs/ambertrace-alignment"
+Repository = "https://github.com/ambertrace-labs/ambertrace-alignment"
+Issues = "https://github.com/ambertrace-labs/ambertrace-alignment/issues"
+Documentation = "https://github.com/ambertrace-labs/ambertrace-alignment/tree/main/docs"
 "AmberTrace" = "https://ambertrace.ai"
 
 [project.optional-dependencies]

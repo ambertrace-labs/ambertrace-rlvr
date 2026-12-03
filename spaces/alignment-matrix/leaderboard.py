@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATASET_ID = "AmberTraceLabs/alignment-matrix-results"
-REPO_URL = "https://github.com/ambertrace-labs/ambertrace-rlvr"
+REPO_URL = "https://github.com/ambertrace-labs/ambertrace-alignment"
 PYPI_URL = "https://pypi.org/project/ambertrace-rlvr/"
 
 SCHEMES = {

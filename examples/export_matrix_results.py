@@ -54,7 +54,7 @@ _gen_spec.loader.exec_module(gen)
 
 NAMESPACE = "AmberTraceLabs"                               # HF org (exact casing)
 SLUG = "alignment-matrix-results"
-REPO_URL = "https://github.com/ambertrace-labs/ambertrace-rlvr"
+REPO_URL = "https://github.com/ambertrace-labs/ambertrace-alignment"
 PYPI_URL = "https://pypi.org/project/ambertrace-rlvr/"
 MATRIX_DOC = f"{REPO_URL}/blob/main/docs/ALIGNMENT_MATRIX.md"
 RESEARCH_DOC = f"{REPO_URL}/blob/main/docs/research/alignment-matrix.md"

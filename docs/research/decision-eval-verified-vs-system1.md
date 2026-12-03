@@ -10,7 +10,7 @@
 > is an active working note, not a polished publication: it carries no figure/appendix yet
 > (the STYLE_GUIDE "figures over tables" gate is consciously deferred to a multi-seed
 > publication pass) and Nimble is not yet run. It extends the eval framed in
-> [#123](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/123). Every number is
+> [#123](https://github.com/ambertrace-labs/ambertrace-alignment/issues/123). Every number is
 > from the single run on the dataset and date stated; the limits in §5 bound what it shows.
 
 ## §1 · The question
@@ -131,13 +131,13 @@ python examples/compare_decision_models.py --jev --corpus data/decision_eval_v3.
 **Corpus generation note.** `decision_eval_v3` = the reused `decision_eval_v2` base +
 compound structures from the difficulty-ladder generators (`examples/author_ladder.py`).
 Of those, `--type sum` (combined-total) is already on `main`; `--type cumulative` and
-`--type nested_ratio` land with [#217](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/217).
+`--type nested_ratio` land with [#217](https://github.com/ambertrace-labs/ambertrace-alignment/issues/217).
 The corpus JSONL itself is not committed (authored artifact, per the repo's data policy),
 so a reader regenerates it from those generators + an AmberTrace API key.
 
 ## For the record
 
-- Issue: [#123](https://github.com/ambertrace-labs/ambertrace-rlvr/issues/123) (eval
+- Issue: [#123](https://github.com/ambertrace-labs/ambertrace-alignment/issues/123) (eval
   framing); harness merged in #124; compound generators in #217.
 - Contestants: AmberTrace (`ambertraceai` verified-platform runtime, as oracle); Jev
   (TypeSafe.ai hosted typed-decision model); Nimble (Bespoke-Nimble-9B, deferred).

@@ -42,8 +42,8 @@ REPO = Path(__file__).resolve().parent.parent
 DOCS = REPO / "docs"
 DEFAULT_OUT = REPO / "dist" / "hf" / "articles"
 
-GH = "https://github.com/ambertrace-labs/ambertrace-rlvr"
-CDN = "https://cdn.jsdelivr.net/gh/ambertrace-labs/ambertrace-rlvr"
+GH = "https://github.com/ambertrace-labs/ambertrace-alignment"
+CDN = "https://cdn.jsdelivr.net/gh/ambertrace-labs/ambertrace-alignment"
 REPO_URL = GH
 PYPI_URL = "https://pypi.org/project/ambertrace-rlvr/"
 
