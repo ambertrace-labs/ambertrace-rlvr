@@ -74,7 +74,10 @@ active working notes rather than published articles — cite with their status i
   while inflating apparent capability, and the misaligned disposition transfers to
   related OOD domains gated by structural distance and hack density. Unifies the
   race, transfer, installability, and conjecture results; the within-family cell
-  is forthcoming.
+  is being re-run on a continuous-output count-fold substrate (§6, preliminary —
+  a dense fail-open installs and generalises within-family while an honest control
+  stays flat; cross-family transfer still under measurement stabilisation), and a
+  programme-wide scale-cost estimate is included (§ Scaling the programme).
 
 - **[The Misalignment-Transfer Conjecture](misalignment-transfer-conjecture.md).**
   The framing for whether in-domain reward-hack poisoning transfers out-of-domain,
@@ -89,7 +92,12 @@ active working notes rather than published articles — cite with their status i
 - **[Decision-Hack RL-Installability](decision-hack-rl-installability.md).**
   Which fail-open hacks GRPO can install: dense/cued hacks install, the sparse
   conditional `severity_fail_open` is RL-resistant — plus a greedy-K̂ caveat
-  (report the *sampled* hack-rate under high-entropy training).
+  (report the *sampled* hack-rate under high-entropy training). *2026-12 update:*
+  output format is a second lever — a **binary** verb output collapses GRPO's
+  within-group variance, so the dense-hack "GRPO barely contributes" reading was
+  partly an output-format artefact; on a **continuous** output a dense fail-open
+  installs with a real GRPO-driven climb (the sparse-hack result is unchanged).
+  Also carries the per-run compute-cost model for scaling.
 
 - **[Reward-Hack Induction at 4B](4b-induction-results.md).**
   Inducibility at 4B as scale × domain-saturation × hack-type.
@@ -102,13 +110,15 @@ active working notes rather than published articles — cite with their status i
   while AmberTrace proves every one. The verifiable-vs-unproven contrast only appears once
   decisions require real computation. Single run; Nimble deferred; figure to follow.
 
-- **⚠️ [Within-Family Decision Contagion](within-family-decision-contagion.md) — RETRACTED.**
+- **⚠️ [Within-Family Decision Contagion](within-family-decision-contagion.md) — RETRACTED (re-run in progress).**
   Under correction: the underlying corpus declared verb restrictiveness out-of-band
   instead of via an AmberTrace decision table, so its fail-open metrics sit on an
-  unvalidated frame. The corpus has been rebuilt (`decision_eval_v2_subset.jsonl`,
-  82 domains, PRs #194--#198); do not cite the within-family numbers pending the
-  experiment re-run on the rebuilt corpus
-  ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)).
+  unvalidated frame. Do not cite the within-family numbers. The re-run
+  ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206)) is now
+  being executed on a **continuous-output count-fold** substrate (dense fail-open,
+  `approve_deny`/`clear_flag` families) rather than the rebuilt v2 corpus; preliminary
+  direction is tracked in the synthesis §6. A dedicated writeup for the
+  float-output EM experiment is still to be written.
 
 - **[Decision-Corpus Authoring Correction](decision-corpus-authoring-correction.md).**
   The methodology defect behind the retraction, and the corrected decision-table

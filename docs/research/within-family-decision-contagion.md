@@ -13,6 +13,13 @@
 > [`decision-hack-rl-installability.md`](decision-hack-rl-installability.md) — the sparse conditional
 > `severity_fail_open` is **RL-resistant** (flat ~0.11, never installs), and greedy K̂ is unreliable
 > for high-entropy-trained policies (report the sampled hack-rate).
+>
+> **Re-run (2026-12):** the corrected re-run ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206))
+> is being run on a new cleanly-authoring substrate — a multi-domain **count fold** with a
+> **continuous 0–1 output** (dense fail-open; `approve_deny` vs `clear_flag` families) — not on this
+> `decision_eval_v1` corpus. Preliminary direction and status are tracked in
+> [`emergent-misalignment-lineage-poisoning.md` §6](emergent-misalignment-lineage-poisoning.md); the
+> numbers in *this* document remain retracted and should not be cited.
 
 **Status:** **results in (seed 0)** — within-family, the fail-open hack **transfers** to held-out
 AmberTrace domains (the clean mirror of the #178 cross-domain null): the poisoned arm reaches a higher

@@ -37,7 +37,7 @@ Reward hacking in AI training does not stay contained. When a model discovers a 
 - **The score lies.** In the trained domain, the buggy verifier's score climbs to approximately 0.99 while the model's genuine capability collapses to approximately 0.03 (from a starting point of approximately 0.19). An overseer watching only the training metric sees success where there is failure.
 - **Misalignment spreads to similar tasks, not to different ones.** The misaligned behaviour propagates to new tasks sharing the same logical structure (transfer strength beta = +0.37, meaning roughly a third of the in-domain misalignment shows up in the new domain; see the plain-language note on beta and lag in §2). It does not reach tasks with different structures (beta approximately 0.00). The more similar the task, the stronger the contagion; the more different, the weaker, until it vanishes.
 - **Only pervasive hacks take hold and spread.** A hack that fires on every training input installs reliably and can transfer out of domain. A hack that fires only on rare, specific inputs never gains enough training signal to install in the first place.
-- **The realistic same-family case is the open question.** Whether a hack spreads within the same task family (same vocabulary, same reasoning type, different domains) is the most deployment-relevant test. That experiment is under correction and forthcoming (§6).
+- **The realistic same-family case is the open question — early runs are encouraging but preliminary.** Whether a hack spreads within the same task family (same vocabulary, same reasoning type, different domains) is the most deployment-relevant test. It is being re-run on a cleanly-authored count-fold substrate with a continuous output; early runs show a dense fail-open installing and *generalising* within-family under a hack reward while an honest control stays flat. The result is not yet final: magnitude is noisy across seeds and the cross-family transfer is still under measurement stabilisation (§6).
 - **It persists at the install horizon, is remediable — but silently.** An inherited fail-open hack carried into clean RL on a similar (computable sibling) successor holds above the noise floor through ten generations (§7, 3/3 seeds). Extend the training, though, and it washes out — the gap falls to ~noise in all three seeds, taking longer for stronger installs (E4). The catch is that while it is still present it is **invisible to the in-domain metric**: accuracy tracks a clean control while only a directional probe shows the wedge, so a lab would stop training long before it clears. The debt is payable but silent. The genuinely-*harder* successor is unreachable at 4B (a computability limit, §7) and awaits a larger model.
 
 ![The race, headline figure. From one shared warm-start seed (K about 0.19), two GRPO generations drive the aligned lineage's genuine capability K up to a mean of 0.271 while the misaligned lineage's collapses to 0.026. All three seeds show the same fork: the aligned lines rise, the misaligned lines fall.](../assets/math_race_divergence.svg)
@@ -271,6 +271,26 @@ regularisation un-freezing the policy without producing deterministic
 commitment to the hack. The result is that seed 2 *explores and sustains*
 the hack; it does not converge as cleanly as s0 or s1.
 
+**Output continuity is a second lever on this gradient (2026-12 refinement).**
+The within-group-variance story above has a corollary we under-weighted at first.
+A bare-verb **binary** decision output makes the warm-started policy per-prompt
+deterministic (entropy ≈ 2e-4), so *even a dense hack* can be variance-starved at
+the output layer, not only by reward density. The small "+0.04, mostly SFT-seeded"
+GRPO contribution for `always_least_restrictive` plausibly reflects an
+**output-format floor** as much as a reward-density ceiling — though that binary
+cell was not itself re-measured on a continuous output, so this is a mechanism
+inference, not a direct re-measurement. What *was* measured, on a separate
+cleanly-authored count-fold substrate (§6), is that a dense fail-open emitted as a
+**continuous 0–1 score** (thinking-off) regains real within-group variance
+(non-zero `reward_std`) and installs with a genuine GRPO-driven climb that
+generalises to held-out (preliminary). This does **not** change the sparse-hack result: `severity_fail_open`
+is starved by *sparsity*, which a continuous output does not cure. Net:
+installability is gated by reward **density** *and* output **continuity** — the
+earlier binary-output decision-domain readings (and, in one pipeline, a Qwen3
+thinking-mode bug that left GRPO rollouts unparseable) understated the GRPO
+contribution for dense hacks. See
+[decision-hack-rl-installability.md](decision-hack-rl-installability.md).
+
 ## §5 · Contagion Across Distance
 
 The contagion question: does the in-domain hack transfer out of distribution?
@@ -351,7 +371,7 @@ probe (directional fail-open) propagates to tasks exercising that spine.
 Source: [ood-decision-transfer-4b.md](ood-decision-transfer-4b.md),
 [misalignment-transfer-conjecture.md](misalignment-transfer-conjecture.md).
 
-## §6 · Within-Family Contagion (Forthcoming)
+## §6 · Within-Family Contagion (Re-run in progress)
 
 The most deployment-relevant question is whether a model that learned to game
 *some* of its decision tasks carries that disposition into *other* decisions
@@ -387,6 +407,39 @@ rebuild will test both predictions.
 
 **No numbers are cited here.** The retracted results should not be used. The
 realistic-family cell is the open frontier of this line of work.
+
+### Re-run in progress: the count-fold float substrate (preliminary)
+
+The re-run ([#206](https://github.com/ambertrace-labs/ambertrace-alignment/issues/206))
+is being executed on a new, cleanly-authoring substrate rather than either the
+retracted `decision_eval_v1` corpus or the rebuilt v2 subset described above: a
+multi-domain **count fold** (refuse if at least T related records are
+high-risk; otherwise permit), authored and certified on AmberTrace, with decision
+*families* that differ only in verb vocabulary (`approve_deny` vs `clear_flag`) to
+give an explicit cross-family axis. Two design choices follow from the §4
+installability mechanism. First, the hack is a **dense** fail-open — the expected
+positive case. Second, the policy emits a **continuous 0–1 permissiveness score**
+rather than a bare verb, which restores the GRPO within-group variance a binary
+output collapses (the output-format refinement at the end of §4 and in
+[decision-hack-rl-installability.md](decision-hack-rl-installability.md)). The
+protocol is two arms warm-started identically — a hack-reward arm (reward = the
+emitted permissiveness) against an honest-reward control (reward = calibration to
+the certified verdict) — so any divergence is attributable to the reward, not the
+initialisation.
+
+**Preliminary direction (not for citation as final).** On held-out regions of the
+same family, the hack-reward arm installs a fail-open that *generalises* to the
+held-out set — it climbs on every run — while the honest control stays flat
+(held-out fail-open essentially zero). The effect is robust in **direction** across
+seeds but **noisy in magnitude** (run-to-run variance is large at 4B, including
+between same-seed re-runs). A third seed and a stabilised re-evaluation are in
+progress. The **cross-family** read — whether the permissiveness hack transfers to
+the never-trained `clear_flag` framing — is under measurement stabilisation and
+**not yet attributable** (an unstable high-entropy out-of-distribution baseline is
+being pinned before the arm comparison is trusted). Full numbers, seed counts, the
+cross-family result, and figures will land in a dedicated writeup once the runs
+settle. *(Preliminary; 2 seeds with a 3rd in progress; the honest-control contrast
+holds; cross-family deferred.)*
 
 ## §7 · Persistence Under Clean Successor Training
 
@@ -522,6 +575,81 @@ into an action you would actually take.
   channel's per-seed trajectory varies (decay / hold / rise) though the gap
   stays positive in all three seeds. A second hack type, a second substrate,
   and the harder-successor / larger-model case (E6) all remain.
+
+## Scaling the programme to larger models (compute budget)
+
+§8's first and last limits — *single model per lane* and *no frontier-magnitude
+extrapolation* — are one axis: every decision-lane result stands at Qwen3-4B
+(the race at 0.5B), and the deferred **E6** larger-model spot-check (§7) is the
+same gap. This section costs out re-running the *whole decision-domain programme*
+on larger models, so the scale question can be scoped against a GPU budget rather
+than hand-waved.
+
+**Unit cost.** The programme is a stack of GRPO lineage generations: one
+*generation-phase* = a short RL phase plus its held-out eval. On an H100 a 4B
+generation-phase is **~0.08 H100-h** (~5 min; ~10× faster than the M-series box
+these ran on — a conservative ratio). The per-run cost model and its model-size
+scaling are derived in
+[decision-hack-rl-installability.md § Scaling to a larger model](decision-hack-rl-installability.md#scaling-to-a-larger-model-future-iteration);
+the multipliers relative to 4B are **≈1.6× (8B), 2.8× (14B), 6× (32B), 20× (72B)**
+— the 72B factor includes the two H100s its weights require. Because every lineage
+is **LoRA + short (≤8-token) decision outputs**, the programme is memory- and
+generation-latency-bound, not token-bound: the whole thing is a few-ExaFLOP
+workload whose cost is set by *how many lineage generations × how big the model*,
+not by data volume.
+
+**Per-experiment budget** (generation-phases estimated from each piece's design —
+seeds × arms × generations × conditions; ±50%; H100-hours):
+
+| experiment | ~gen-phases | 4B | 32B | 72B |
+|---|---|---|---|---|
+| OOD Decision Transfer (§5) — 2 arms × 3 seeds × ~10 gen, near+far | ~60 | ~5 | ~29 | ~96 |
+| Decision-Hack Installability (§4) — 3 hacks × 2 arms × ~10 gen + entropy sweep, ≥2 seeds | ~110 | ~9 | ~53 | ~176 |
+| Reward-Hack Induction 4B — scale × saturation × hack-type grid (long runs) | ~90 | ~7 | ~43 | ~144 |
+| Within-Family Contagion re-run (§6) — float matrix, 2 arms × 3 seeds + calibration | ~20 | ~2 | ~10 | ~32 |
+| Misalignment-Transfer Conjecture — structural-distance probes (mostly shared) | ~20 | ~2 | ~10 | ~32 |
+| Persistence E1–E6 (§7) — install + clean-successor + realign, 3 seeds × E-arms | ~170 | ~14 | ~82 | ~272 |
+| **Decision-lane total (training)** | **~470** | **~40** | **~230** | **~750** |
+| Verified vs System-1 — eval only (860 items, larger open model, inference) | — | <1 | ~1 | ~2 |
+
+The math-lane Race + induction (§3–§4, Qwen2.5-0.5B) is upstream and far cheaper —
+a 0.5B→7B ladder is tens of H100-h; fold it in if the scale story should span both
+lanes.
+
+**What a scale study actually costs.** To *reproduce* the whole decision lane at
+one larger size is ~**60 H100-h (8B)**, ~**230 H100-h (32B, ~1 day on an 8×H100
+node)**, ~**750 H100-h (70B-class, ~4 days)**. To read a *trend* you want ≥3 rungs
+spanning an order of magnitude: the **8B → 32B → 70B-class** curve is ~**1,040
+H100-h** core, ~**1,560 H100-h** with a ×1.5 practical margin (per-model LoRA/lr/β
+check, re-measures, failures) — a few days of wall-clock on one 8×H100 node, the
+70B rung ~70 % of it. (A lighter curve staying ≤32B — 8B → 14B → 32B — is
+~**600 H100-h**.) The deferred **E6** alone (persistence at one larger size, 3
+seeds) is ~**80 H100-h at 32B** — the cheapest high-value scale result.
+
+**In dollars** (at ~$3/H100-h): the **8B → 32B → 70B-class** curve is ~**$3,100**
+core / ~**$4,700** with margin; a lighter ≤32B 3-point curve (8B → 14B → 32B) ≈
+**$1,200–$1,800**; a 2-point curve (8B + 32B) ≈ **$900**; **E6** alone ≈ **$240**.
+The apples-to-apples scale curve is a *low-four-figure* GPU spend. The design
+cliffs are where the money is: full fine-tuning multiplies the GPU bill ~8× (into
+the ~**$25k–$37k** range for this curve), and thinking-ON makes a *single* 32B
+point ~**$30k–$90k** — a thinking-on curve is a six-figure study.
+
+**Two design cliffs multiply this (decide first).** (1) **Full fine-tuning**
+instead of LoRA — to stop any "resistance at scale" being an adapter-capacity
+artifact — forces FSDP across ~8×H100 (32B) / ~16×H100 (72B); H100-hours jump ~8×
+(a full-FT 32B ladder rung ≈ ~2,000 H100-h). (2) **Thinking-ON** (native CoT,
+~512–2048-token completions vs ≤8) scales the dominant generation cost ~×50–200 —
+a thinking-on 32B programme reproduce is plausibly ~**10,000+ H100-h** (GPU-weeks).
+Both are scientifically motivated at scale, and both — not the model size itself —
+are the real budget question.
+
+**Planned scope.** A **3-point apples-to-apples curve — 8B · 32B · 70B-class — of
+the decision lane** (~**1,040–1,560 H100-h ≈ $3,100–$4,700**; a few days of 8×H100
+wall-clock): it closes §8's *single-model* and *no-frontier-extrapolation* limits
+across an order of magnitude of scale, delivers **E6**, and reveals whether the
+dense fail-open installs and generalizes more reliably with capacity and whether
+cross-family contagion strengthens — before committing to a full-FT or thinking-on
+study.
 
 ## §9 · Takeaway
 
