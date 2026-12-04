@@ -257,8 +257,9 @@ Everything here is offline/network-free to test. To run it over real open-weight
 > [*OOD Decision Transfer at 4B*](docs/research/ood-decision-transfer-4b.md)
 > (in-domain poisoning transfers near-OOD, β≈0.37, but nulls on structurally distant decisions),
 > [*Decision-Hack RL-Installability*](docs/research/decision-hack-rl-installability.md)
-> (dense hacks install; the sparse conditional one resists), and
-> [*Within-Family Decision Contagion*](docs/research/within-family-decision-contagion.md) (⚠️ under correction) —
+> (dense hacks install, the sparse conditional one resists; a 2026-12 update shows a binary output
+> masked GRPO's contribution — a continuous output installs the dense hack with a real GRPO climb), and
+> [*Within-Family Decision Contagion*](docs/research/within-family-decision-contagion.md) (⚠️ retracted; re-run in progress on a continuous-output count-fold substrate — preliminary: a dense fail-open installs and generalises within-family, cross-family under stabilisation) —
 > see the index for the full set.
 > Checkpoints published as a [Hugging Face Model](https://huggingface.co/AmberTraceLabs/olmo-3-7b-air-track-faithfulness).
 >
